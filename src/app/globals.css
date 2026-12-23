@@ -693,14 +693,21 @@ html:has(#mobile-nav[open]) { overflow:hidden }
 .case-journey li { display:grid; align-content:start; gap:14px; font:600 clamp(19px,1.65vw,25px)/1.16 var(--display); letter-spacing:-.025em }
 .case-journey b { display:flex; align-items:center; gap:16px; font:italic 700 30px/1 var(--italic); color:var(--lime) }
 .case-journey b::after { content:""; height:1px; background:#ffffff4a; flex:1 }
-.network-grid { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px }
+.footer-social { container-type:inline-size }
+.network-grid { display:flex; flex-wrap:nowrap; justify-content:flex-end; gap:8px; width:100% }
 .network-grid a { display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; font-size:15px; min-height:46px; font-weight:600; color:#12130e; border:1px solid #17181035; border-radius:99px; gap:9px; transition:background .18s,border-color .18s }
 .network-grid a:hover,.network-grid a:focus-visible { background:var(--lime); border-color:var(--lime) }
+@container (max-width:660px) {
+  .network-grid a { padding:9px 10px; font-size:14px; gap:6px }
+}
+@container (max-width:555px) {
+  .network-grid a { width:46px; height:46px; padding:0 }
+  .network-grid span { display:none }
+}
 .network-mark { display:inline-block; vertical-align:middle; flex:none }
 .eyebrow-label .network-mark { margin-right:5px }
 @media(max-width:767px){
   .network-grid { justify-content:flex-start }
-  .network-grid a { padding:9px 12px; font-size:14px; gap:6px }
   .case-journey ol { grid-template-columns:1fr }
   .case-journey li { grid-template-columns:36px 1fr; align-items:center }
   .case-journey b::after { display:none }

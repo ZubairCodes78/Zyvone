@@ -11,7 +11,7 @@ export default function Footer() {
         {/* Top Two-Row / Two-Column Section */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[var(--border)]">
           {/* Left Block */}
-          <div className="md:col-span-6 flex flex-col justify-start">
+          <div className="md:col-span-5 flex flex-col justify-start">
             <Link href="/" className="inline-flex items-center gap-2.5 mb-3 group focus-visible:outline-2 focus-visible:outline-[var(--accent)] rounded">
               <Image
                 unoptimized src="/previews/mark.webp"
@@ -30,12 +30,12 @@ export default function Footer() {
           </div>
 
           {/* Right Block — Social Handles */}
-          <div className="md:col-span-6 flex flex-col md:items-end justify-start">
+          <div className="footer-social md:col-span-7 flex flex-col md:items-end justify-start">
             <span className="eyebrow-mono mb-4 text-[11px]">Connect With Us</span>
             <div className="network-grid">
               {Object.entries({ WhatsApp:'https://wa.me/923167697273', Instagram:agencySocials.instagram, LinkedIn:agencySocials.linkedin, Facebook:agencySocials.facebook, X:agencySocials.x }).map(([name,url])=>
-                <a href={url} key={name} target="_blank" rel="noopener noreferrer">
-                  <SocialIcon name={name} />{name}
+                <a href={url} key={name} aria-label={name} title={name} target="_blank" rel="noopener noreferrer">
+                  <SocialIcon name={name} /><span>{name}</span>
                 </a>)}
             </div>
           </div>
