@@ -3,18 +3,18 @@ import React from 'react'
 const principles = [
   {
     num: '01',
-    title: 'Systems over services',
-    desc: 'We design for permanent operational leverage. We engineer assets that run without human fatigue, not disposable hourly tasks.',
+    title: "Scope",
+    desc: "We map the user journey and agree on what the first release needs to do.",
   },
   {
     num: '02',
-    title: 'Precision over volume',
-    desc: 'We take a small number of high-stakes projects and go deep on architectural integrity, code quality, and performance.',
+    title: "Prototype",
+    desc: "You click through the core flow and give feedback before we build the full system.",
   },
   {
     num: '03',
-    title: 'Outcome over output',
-    desc: 'We measure success by what shifts in your business — automated workflows, sub-second latency, and compounding leverage.',
+    title: "Launch",
+    desc: "We test on real devices, deploy the product and walk your team through it.",
   },
 ]
 
@@ -27,7 +27,7 @@ export function Process() {
           className="font-sans font-bold text-[var(--text-primary)] tracking-tight leading-[1.15]"
           style={{ fontSize: 'var(--fs-h2)' }}
         >
-          We build systems that <span className="font-serif-accent">compound.</span>
+          From idea to <span className="font-serif-accent">release.</span>
         </h2>
       </div>
 

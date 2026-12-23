@@ -49,7 +49,8 @@ export default function SocialPage() {
       role: `${founderSocials.role} — ${founderSocials.spec}`,
       avatarInitial: 'Z',
       channels: [
-        { name: 'Instagram', handle: '@zubair.zyvone', url: founderSocials.instagram },
+        { name: 'Instagram', handle: '@zubair_zyvone', url: founderSocials.instagram },
+        { name: 'YouTube', handle: '@zubair_zyvone', url: founderSocials.youtube },
         { name: 'LinkedIn', handle: '/in/zubair-zyvone', url: founderSocials.linkedin },
         { name: 'X', handle: '@ZubairAttari37', url: founderSocials.x },
         { name: 'GitHub', handle: 'ZubairCodes78', url: founderSocials.github },
@@ -105,7 +106,7 @@ export default function SocialPage() {
                       {channel.name}
                     </h3>
                     <span className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] group-hover:translate-x-0.5 transition-all duration-[200ms]">
-                      ↗
+                      →
                     </span>
                   </div>
                   <p className="font-mono text-[12px] text-[var(--accent)] mb-2">
@@ -164,7 +165,7 @@ export default function SocialPage() {
                         aria-label={`${founder.name} ${ch.name}`}
                         className="p-3.5 rounded-lg bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] flex items-center justify-between transition-colors duration-[200ms] group"
                       >
-                        <div className="flex items-center gap-3">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
                           <span className="font-sans font-medium text-[13px] text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
                             {ch.name}
                           </span>
@@ -173,7 +174,7 @@ export default function SocialPage() {
                           </span>
                         </div>
                         <span className="font-mono text-[11px] text-[var(--accent)] group-hover:translate-x-0.5 transition-transform">
-                          Connect ↗
+                          Connect →
                         </span>
                       </a>
                     ))}

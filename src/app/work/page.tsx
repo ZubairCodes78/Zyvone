@@ -5,7 +5,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { projects } from '@/lib/projects'
-import { RevealWrapper } from '@/components/ui/RevealWrapper'
 
 export default function WorkPage() {
   const router = useRouter()
@@ -59,15 +58,15 @@ export default function WorkPage() {
   }
 
   return (
-    <div className="pt-[140px] md:pt-[180px] pb-24 md:pb-36 px-6 md:px-12 lg:px-16 max-w-[var(--max-w-content)] mx-auto">
+    <div className="pt-28 md:pt-32 pb-24 md:pb-36 px-6 md:px-12 lg:px-16 max-w-[var(--max-w-content)] mx-auto">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       {/* Header */}
-      <div className="max-w-[var(--max-w-hero)] mb-10 md:mb-14">
-        <span className="eyebrow-label block mb-4">SELECTED WORK</span>
+      <div className="max-w-[var(--max-w-hero)] mb-8">
+        <span className="eyebrow-label block mb-4">PORTFOLIO</span>
         <h1
           className="font-sans font-bold text-[var(--text-primary)] tracking-tight leading-[1.08] mb-6"
           style={{ fontSize: 'var(--fs-h1)' }}
@@ -75,7 +74,7 @@ export default function WorkPage() {
           Selected <span className="font-serif-accent">Work.</span>
         </h1>
         <p className="font-sans text-[var(--text-secondary)] text-[17px] md:text-[19px] leading-[1.6]">
-          A curated selection of digital products, software, systems and digital experiences.
+          Explore storefronts, web apps and AI workflows. Open a project to see the brief, the decisions and the finished product.
         </p>
       </div>
 
@@ -94,14 +93,14 @@ export default function WorkPage() {
                   aria-pressed={isActive}
                   aria-label={`${tab.label}, ${tab.count} projects`}
                   className={`font-mono text-[11px] min-[360px]:text-[12px] sm:text-[13px] px-2.5 sm:px-4 py-2.5 sm:py-2 rounded-xl md:rounded-full transition-all duration-200 cursor-pointer flex items-center justify-center md:justify-start gap-1.5 sm:gap-2 min-h-[44px] md:min-h-[40px] w-full md:w-auto select-none ${isActive
-                      ? 'bg-[var(--accent)] text-[#0a0a0a] font-bold shadow-[0_0_16px_rgba(212,245,60,0.2)]'
+                      ? 'bg-[var(--lime)] text-[#0a0a0a] font-bold shadow-[0_0_16px_rgba(212,245,60,0.2)]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] border border-transparent hover:border-[var(--border)]'
                     }`}
                 >
                   <span>{tab.label}</span>
                   <span
                     className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${isActive
-                        ? 'bg-[#0a0a0a] text-[var(--accent)]'
+                        ? 'bg-[#0a0a0a] text-[var(--lime)]'
                         : 'bg-[var(--bg-elevated)] text-[var(--text-tertiary)]'
                       }`}
                   >
@@ -119,13 +118,11 @@ export default function WorkPage() {
         <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-tertiary)]">
           SHOWING {filteredProjects.length} {filteredProjects.length === 1 ? 'PROJECT' : 'PROJECTS'}
         </span>
-        <span className="font-mono text-[11px] text-[var(--accent)] font-semibold">
-          ALL 2026 VERIFIED ARCHITECTURE
-        </span>
+
       </div>
 
       {/* Projects Grid: 2-Column Minimal Visual Previews */}
-      <RevealWrapper>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-8 lg:gap-10">
           {filteredProjects.map((project) => (
             <article
@@ -179,7 +176,7 @@ export default function WorkPage() {
             </article>
           ))}
         </div>
-      </RevealWrapper>
+
 
       {/* Bottom Link to Capabilities */}
       <div className="flex justify-end pt-12 mt-16 border-t border-[var(--border)]">

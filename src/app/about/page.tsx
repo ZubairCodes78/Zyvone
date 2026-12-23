@@ -48,6 +48,7 @@ export default function AboutPage() {
           jobTitle: founderSocials.role,
           sameAs: [
             founderSocials.instagram,
+            founderSocials.youtube,
             founderSocials.linkedin,
             founderSocials.x,
             founderSocials.github,
@@ -176,7 +177,17 @@ export default function AboutPage() {
                     className="font-mono text-[12px] px-3.5 py-1.5 rounded-full bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all duration-200 flex items-center gap-1 group/link"
                   >
                     <span>Instagram</span>
-                    <span className="text-[var(--text-tertiary)] group-hover/link:text-[var(--accent)] transition-transform duration-200 group-hover/link:translate-x-0.5">↗</span>
+                    <span className="text-[var(--text-tertiary)] group-hover/link:text-[var(--accent)] transition-transform duration-200 group-hover/link:translate-x-0.5">→</span>
+                  </a>
+                  <a
+                    href={founderSocials.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Muhammad Zubair YouTube"
+                    className="font-mono text-[12px] px-3.5 py-1.5 rounded-full bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all duration-200 flex items-center gap-1 group/link"
+                  >
+                    <span>YouTube</span>
+                    <span className="text-[var(--text-tertiary)] group-hover/link:text-[var(--accent)] transition-transform duration-200 group-hover/link:translate-x-0.5">→</span>
                   </a>
                   <a
                     href={founderSocials.linkedin}
@@ -186,7 +197,7 @@ export default function AboutPage() {
                     className="font-mono text-[12px] px-3.5 py-1.5 rounded-full bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all duration-200 flex items-center gap-1 group/link"
                   >
                     <span>LinkedIn</span>
-                    <span className="text-[var(--text-tertiary)] group-hover/link:text-[var(--accent)] transition-transform duration-200 group-hover/link:translate-x-0.5">↗</span>
+                    <span className="text-[var(--text-tertiary)] group-hover/link:text-[var(--accent)] transition-transform duration-200 group-hover/link:translate-x-0.5">→</span>
                   </a>
                   <a
                     href={founderSocials.x}
@@ -196,7 +207,7 @@ export default function AboutPage() {
                     className="font-mono text-[12px] px-3.5 py-1.5 rounded-full bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all duration-200 flex items-center gap-1 group/link"
                   >
                     <span>X</span>
-                    <span className="text-[var(--text-tertiary)] group-hover/link:text-[var(--accent)] transition-transform duration-200 group-hover/link:translate-x-0.5">↗</span>
+                    <span className="text-[var(--text-tertiary)] group-hover/link:text-[var(--accent)] transition-transform duration-200 group-hover/link:translate-x-0.5">→</span>
                   </a>
                   <a
                     href={founderSocials.github}
@@ -206,7 +217,7 @@ export default function AboutPage() {
                     className="font-mono text-[12px] px-3.5 py-1.5 rounded-full bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all duration-200 flex items-center gap-1 group/link"
                   >
                     <span>GitHub</span>
-                    <span className="text-[var(--text-tertiary)] group-hover/link:text-[var(--accent)] transition-transform duration-200 group-hover/link:translate-x-0.5">↗</span>
+                    <span className="text-[var(--text-tertiary)] group-hover/link:text-[var(--accent)] transition-transform duration-200 group-hover/link:translate-x-0.5">→</span>
                   </a>
                 </div>
               </div>
@@ -262,7 +273,7 @@ export default function AboutPage() {
                     className="font-mono text-[12px] px-3.5 py-1.5 rounded-full bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all duration-200 flex items-center gap-1 group/link"
                   >
                     <span>Instagram</span>
-                    <span className="text-[var(--text-tertiary)] group-hover/link:text-[var(--accent)] transition-transform duration-200 group-hover/link:translate-x-0.5">↗</span>
+                    <span className="text-[var(--text-tertiary)] group-hover/link:text-[var(--accent)] transition-transform duration-200 group-hover/link:translate-x-0.5">→</span>
                   </a>
                   <a
                     href={coFounderSocials.x}
@@ -272,7 +283,7 @@ export default function AboutPage() {
                     className="font-mono text-[12px] px-3.5 py-1.5 rounded-full bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all duration-200 flex items-center gap-1 group/link"
                   >
                     <span>X</span>
-                    <span className="text-[var(--text-tertiary)] group-hover/link:text-[var(--accent)] transition-transform duration-200 group-hover/link:translate-x-0.5">↗</span>
+                    <span className="text-[var(--text-tertiary)] group-hover/link:text-[var(--accent)] transition-transform duration-200 group-hover/link:translate-x-0.5">→</span>
                   </a>
                   <a
                     href={coFounderSocials.linkedin}
@@ -282,7 +293,7 @@ export default function AboutPage() {
                     className="font-mono text-[12px] px-3.5 py-1.5 rounded-full bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all duration-200 flex items-center gap-1 group/link"
                   >
                     <span>LinkedIn</span>
-                    <span className="text-[var(--text-tertiary)] group-hover/link:text-[var(--accent)] transition-transform duration-200 group-hover/link:translate-x-0.5">↗</span>
+                    <span className="text-[var(--text-tertiary)] group-hover/link:text-[var(--accent)] transition-transform duration-200 group-hover/link:translate-x-0.5">→</span>
                   </a>
                 </div>
               </div>
@@ -402,7 +413,7 @@ export default function AboutPage() {
                 </span>
               </div>
               <span className="font-mono text-[12px] text-[var(--accent)] group-hover:translate-x-0.5 transition-transform">
-                ↗
+                →
               </span>
             </a>
 
@@ -422,7 +433,7 @@ export default function AboutPage() {
                 </span>
               </div>
               <span className="font-mono text-[12px] text-[var(--accent)] group-hover:translate-x-0.5 transition-transform">
-                ↗
+                →
               </span>
             </a>
 
@@ -442,7 +453,7 @@ export default function AboutPage() {
                 </span>
               </div>
               <span className="font-mono text-[12px] text-[var(--accent)] group-hover:translate-x-0.5 transition-transform">
-                ↗
+                →
               </span>
             </a>
 
@@ -462,7 +473,7 @@ export default function AboutPage() {
                 </span>
               </div>
               <span className="font-mono text-[12px] text-[var(--accent)] group-hover:translate-x-0.5 transition-transform">
-                ↗
+                →
               </span>
             </a>
           </div>

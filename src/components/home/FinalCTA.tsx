@@ -11,10 +11,10 @@ export function FinalCTA() {
             className="font-sans font-bold text-[var(--text-primary)] tracking-tight leading-[1.1] mb-4"
             style={{ fontSize: 'var(--fs-h2)' }}
           >
-            Serious about building systems that <span className="font-serif-accent">compound?</span>
+            What are you <span className="font-serif-accent">building?</span>
           </h2>
           <p className="font-sans text-[16px] text-[var(--text-secondary)] leading-[1.6]">
-            We architect, engineer, and deploy software platforms and automated digital infrastructure that eliminate operational drag and scale without limits.
+            Tell us what you want to launch or which workflow takes too much time. We’ll help you scope the first release.
           </p>
         </div>
 

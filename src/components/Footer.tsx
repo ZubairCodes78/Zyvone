@@ -17,14 +17,14 @@ export default function Footer() {
                 alt="ZYVONE"
                 width={28}
                 height={28}
-                className="transition-opacity group-hover:opacity-80"
+                className="brightness-0 transition-opacity group-hover:opacity-80"
               />
               <span className="font-sans font-bold text-[18px] tracking-[0.05em] text-[var(--text-primary)]">
                 ZYVONE
               </span>
             </Link>
             <p className="font-sans text-[14px] text-[var(--text-tertiary)] max-w-[320px] leading-relaxed">
-              Building systems. Not deliverables.
+              SaaS, AI automation and commerce platforms for founders.
             </p>
           </div>
 

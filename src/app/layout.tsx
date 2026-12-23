@@ -1,35 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import { founderSocials } from "@/lib/socials";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WAButton from "@/components/WAButton";
 import CaseStudyModal from "@/components/CaseStudyModal";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
+const body = localFont({ src: './fonts/dm-sans-latin-wght-normal.woff2', variable: '--body', weight: '100 900' })
+const display = localFont({ src: './fonts/bricolage-grotesque-latin-wght-normal.woff2', variable: '--display', weight: '200 800' })
+const italic = localFont({ src: './fonts/bodoni-moda-latin-700-italic.woff2', variable: '--italic', weight: '700', style: 'italic' })
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-  weight: "400",
-  style: ["normal", "italic"],
-});
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-  weight: ["400", "500", "600"],
-});
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#FAFAF3",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -154,7 +139,8 @@ export default function RootLayout({
         name: "Muhammad Zubair",
         jobTitle: "Founder, ZYVONE | Full-Stack SaaS & AI Developer",
         sameAs: [
-          "https://www.instagram.com/zubair.zyvone/",
+          founderSocials.instagram,
+          founderSocials.youtube,
           "https://www.linkedin.com/in/zubair-zyvone/",
           "https://x.com/ZubairAttari37",
           "https://github.com/ZubairCodes78",
@@ -175,7 +161,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${body.variable} ${italic.variable} ${display.variable}`}>
       <head>
         <script
           type="application/ld+json"

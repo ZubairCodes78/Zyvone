@@ -7,7 +7,7 @@ import Image from 'next/image'
 
 const NAV_LINKS = [
   { label: 'Work', href: '/work' },
-  { label: 'Services', href: '/#services' },
+  { label: 'Services', href: '/services' },
   { label: 'About', href: '/about' },
   { label: 'Story', href: '/story' },
   { label: 'Journal', href: '/journal' },
@@ -79,7 +79,7 @@ export default function Navbar() {
           style={{
             // When scrolled: centered pill with max-width
             // When at top: full-width container
-            maxWidth: scrolled ? '860px' : '100%',
+            maxWidth: scrolled ? '970px' : '100%',
             margin: scrolled ? '14px auto 0' : '0 auto',
           }}
         >
@@ -89,7 +89,7 @@ export default function Navbar() {
             style={{
               // ── LIQUID GLASS MATERIAL ──────────────────────
               background: scrolled
-                ? 'rgba(6, 11, 24, 0.75)'       // Deep glass tint when floating
+                ? 'rgba(250,250,243,.96)'       // Deep glass tint when floating
                 : 'transparent',                // Transparent at top
               backdropFilter: scrolled
                 ? 'blur(28px) saturate(180%)'
@@ -102,10 +102,10 @@ export default function Navbar() {
                 : 'none',
               borderBottom: scrolled
                 ? undefined
-                : '1px solid rgba(255, 255, 255, 0.04)',
+                : '1px solid var(--border)',
               borderRadius: scrolled ? '100px' : '0',   // Full pill radius when floating
               boxShadow: scrolled
-                ? '0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.04)'
+                ? '0 8px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px var(--border)'
                 : 'none',
               transition: 'all 0.5s cubic-bezier(0.16,1,0.3,1)',
               height: scrolled ? '52px' : '68px',
@@ -128,6 +128,7 @@ export default function Navbar() {
                 }}
               >
                 <Image
+                  className="brightness-0"
                   src="/favicon.png"
                   alt="ZYVONE"
                   width={scrolled ? 28 : 34}
@@ -137,7 +138,7 @@ export default function Navbar() {
               </div>
 
               <span
-                className="font-sans font-bold tracking-[0.05em] text-white transition-all duration-500"
+                className="font-sans font-bold tracking-[0.05em] text-black transition-all duration-500"
                 style={{ fontSize: scrolled ? '16px' : '18px' }}
               >
                 ZYVONE
@@ -145,7 +146,7 @@ export default function Navbar() {
             </Link>
 
             {/* ── DESKTOP LINKS ─────────────────────────────── */}
-            <div className="hidden md:flex items-center" style={{ gap: scrolled ? '28px' : '36px' }}>
+            <div className="hidden lg:flex items-center" style={{ gap: scrolled ? '28px' : '36px' }}>
               {NAV_LINKS.map((link) => {
                 const isActive = pathname === link.href
                 return (
@@ -154,15 +155,15 @@ export default function Navbar() {
                     href={link.href}
                     className="relative group focus-visible:outline-2 focus-visible:outline-lime focus-visible:outline-offset-4 rounded"
                     style={{
-                      fontFamily: 'var(--font-space), sans-serif',
+                      fontFamily: 'var(--font-sans), sans-serif',
                       fontSize: '14px',
                       fontWeight: '500',
-                      color: isActive ? '#FFFFFF' : 'rgba(255,255,255,0.55)',
+                      color: isActive ? '#0a0a09' : '#43453e',
                       transition: 'color 0.2s ease',
                       letterSpacing: '0.01em',
                     }}
-                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#FFFFFF' }}
-                    onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = isActive ? '#FFFFFF' : 'rgba(255,255,255,0.55)' }}
+                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#0a0a09' }}
+                    onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = isActive ? '#0a0a09' : '#43453e' }}
                   >
                     {link.label}
 
@@ -188,12 +189,12 @@ export default function Navbar() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  fontFamily: 'var(--font-space), sans-serif',
+                  fontFamily: 'var(--font-sans), sans-serif',
                   fontSize: '13px',
                   fontWeight: '600',
                   color: '#060B18',
-                  background: '#D4F53C',
-                  border: '1px solid #D4F53C',
+                  background: '#c8f500',
+                  border: '1px solid #c8f500',
                   borderRadius: '100px',
                   padding: scrolled ? '7px 18px' : '9px 22px',
                   backdropFilter: 'blur(8px)',
@@ -210,8 +211,8 @@ export default function Navbar() {
                 }}
                 onMouseLeave={e => {
                   const el = e.currentTarget as HTMLElement
-                  el.style.background = '#D4F53C'
-                  el.style.borderColor = '#D4F53C'
+                  el.style.background = '#c8f500'
+                  el.style.borderColor = '#c8f500'
                   el.style.transform = 'scale(1)'
                   el.style.boxShadow = '0 0 20px rgba(212,245,60,0.25), inset 0 1px 0 rgba(255,255,255,0.3)'
                 }}
@@ -225,7 +226,7 @@ export default function Navbar() {
 
             {/* ── MOBILE HAMBURGER ──────────────────────────── */}
             <button
-              className="md:hidden flex items-center justify-center w-11 h-11 rounded-lg text-white hover:text-[var(--accent)] hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-lime focus-visible:outline-offset-2 transition-colors"
+              className="lg:hidden flex items-center justify-center w-11 h-11 rounded-lg text-black hover:text-[var(--accent)] hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-lime focus-visible:outline-offset-2 transition-colors"
               onClick={() => setMobileOpen(true)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"

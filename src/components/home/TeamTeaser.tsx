@@ -14,9 +14,9 @@ export function TeamTeaser() {
             className="font-sans font-bold text-[var(--text-primary)] tracking-tight leading-[1.12]"
             style={{ fontSize: 'var(--fs-h2)' }}
           >
-            BUILT BY PEOPLE. DESIGNED FOR{' '}
+            Meet the{' '}
             <span className="font-display-accent block sm:inline">
-              WHAT&apos;S NEXT.
+              founders.
             </span>
           </h2>
         </div>

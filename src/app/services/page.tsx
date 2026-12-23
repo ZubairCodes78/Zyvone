@@ -32,25 +32,25 @@ const pillars: {
     id: 'BUILD',
     name: 'Build',
     label: 'PILLAR 01',
-    desc: 'Digital products, scalable web applications, mobile apps, and rapid SaaS MVPs engineered from zero to production.',
+    desc: 'Ship a web or mobile product, from a first prototype to a subscription platform.',
   },
   {
     id: 'INTELLIGENCE',
     name: 'Intelligence',
     label: 'PILLAR 02',
-    desc: 'Production AI systems, autonomous multi-step agents, cognitive workflow automation, and conversational pipelines.',
+    desc: 'Answer common questions, qualify leads and route requests to a human when needed.',
   },
   {
     id: 'ENGINEERING',
     name: 'Engineering',
     label: 'PILLAR 03',
-    desc: 'Custom enterprise software, high-throughput APIs, internal operational dashboards, and mission-critical data pipelines.',
+    desc: 'Connect your software and give staff one place to manage daily operations.',
   },
   {
     id: 'PRODUCT',
     name: 'Product',
     label: 'PILLAR 04',
-    desc: 'High-converting bespoke e-commerce platforms, checkout logistics automation, and tokenized UI/UX design systems.',
+    desc: 'Design storefronts and connect checkout, cash on delivery and shipping.',
   },
 ]
 
@@ -75,16 +75,16 @@ export default function ServicesPage() {
     .filter(Boolean) as typeof projects
 
   return (
-    <div className="pt-[140px] md:pt-[180px] pb-24 md:pb-36 px-6 md:px-12 lg:px-16 max-w-[var(--max-w-content)] mx-auto">
+    <div className="pt-28 md:pt-32 pb-24 md:pb-36 px-6 md:px-12 lg:px-16 max-w-[var(--max-w-content)] mx-auto">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       {/* Hero Section */}
-      <section className="max-w-[var(--max-w-hero)] mb-20 md:mb-28">
+      <section className="max-w-[var(--max-w-hero)] mb-14 md:mb-16">
         <span className="eyebrow-mono block mb-4 text-[var(--accent)]">
-          DISCIPLINES &amp; ARCHITECTURE
+          SERVICES
         </span>
         <h1
           className="font-sans font-bold text-[var(--text-primary)] tracking-tight leading-[1.08] mb-6"
@@ -93,14 +93,14 @@ export default function ServicesPage() {
           Software, Systems &amp; <span className="font-serif-accent">AI Engineering</span>
         </h1>
         <p className="font-sans text-[18px] md:text-[22px] text-[var(--text-secondary)] leading-[1.6] max-w-[780px] mb-8">
-          ZYVONE is a serious Digital Product Studio and Software &amp; Technology Company based in Lahore, Pakistan. We build permanent digital infrastructure, SaaS products, AI systems, automation, web applications, and mobile products for founders and forward-thinking businesses.
+          Launch a product, automate customer support or connect your store to your delivery team. Choose a service to see what’s included and how we build it.
         </p>
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
           <Link href="/contact" className="btn-primary">
-            <span>Start an engineering project →</span>
+            <span>Start a project →</span>
           </Link>
           <Link href="/work" className="btn-ghost">
-            <span>View 2026 verified work</span>
+            <span>Explore our work</span>
           </Link>
         </div>
       </section>
@@ -109,16 +109,16 @@ export default function ServicesPage() {
       <section className="mb-24 md:mb-32">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-4 border-b border-[var(--border)]">
           <div>
-            <span className="eyebrow-mono block mb-2 text-[var(--accent)]">THE 4 PILLARS</span>
+            <span className="eyebrow-mono block mb-2 text-[var(--accent)]">FIND YOUR SERVICE</span>
             <h2
               className="font-sans font-bold text-[var(--text-primary)] tracking-tight"
               style={{ fontSize: 'var(--fs-h2)' }}
             >
-              Strategic Engineering <span className="font-serif-accent">Pillars</span>
+              What do you <span className="font-serif-accent">need?</span>
             </h2>
           </div>
           <span className="font-mono text-[12px] text-[var(--text-tertiary)]">
-            15 Specialized Disciplines
+            {services.length} services
           </span>
         </div>
 
@@ -126,7 +126,7 @@ export default function ServicesPage() {
           {pillars.map((pillar) => {
             const count = services.filter((s) => s.pillar === pillar.id).length
             return (
-              <div
+              <a href={`#${pillar.id}`}
                 key={pillar.id}
                 className="card-surface p-7 border border-[var(--border)] flex flex-col justify-between"
               >
@@ -154,7 +154,7 @@ export default function ServicesPage() {
                     .join(' · ')}
                   {count > 3 ? '...' : ''}
                 </div>
-              </div>
+              </a>
             )
           })}
         </div>
@@ -164,7 +164,7 @@ export default function ServicesPage() {
       {pillars.map((pillar) => {
         const pillarServices = services.filter((s) => s.pillar === pillar.id)
         return (
-          <section key={pillar.id} className="mb-24 md:mb-32">
+          <section id={pillar.id} key={pillar.id} className="scroll-mt-28 mb-24 md:mb-32">
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-10 pb-4 border-b border-[var(--border)]">
               <div>
                 <span className="eyebrow-mono block mb-1 text-[var(--accent)]">

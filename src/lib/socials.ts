@@ -14,9 +14,10 @@ export const founderSocials = {
   spec: 'Full-Stack SaaS & AI Developer',
   description:
     'Building SaaS products, AI-powered applications, automation systems and scalable digital experiences from idea to production.',
-  instagram: 'https://www.instagram.com/zubair.zyvone/',
+  instagram: 'https://www.instagram.com/zubair_zyvone/',
   linkedin: 'https://www.linkedin.com/in/zubair-zyvone/',
   x: 'https://x.com/ZubairAttari37',
+  youtube: 'https://www.youtube.com/@zubair_zyvone',
   github: 'https://github.com/ZubairCodes78',
 }
 
