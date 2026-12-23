@@ -9,7 +9,7 @@ export function Hero() {
       <div className="wrap">
         <div>
           <a className="founder-chip" href="#founder">
-            <span><Image src="/founder-banner.webp" alt="" fill unoptimized loading="eager" /></span>
+            <span><Image src="/zubair-avatar.webp" alt="" fill unoptimized loading="eager" /></span>
             <div><strong>Muhammad Zubair</strong><small>Founder, ZYVONE</small></div>
             <Arrow />
           </a>

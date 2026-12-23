@@ -819,8 +819,8 @@ html:has(#mobile-nav[open]) { overflow:hidden }
 /* Founder-led studio */
 .founder-chip { display:inline-flex; gap:12px; align-items:center; text-align:left }
 .founder-chip>span { display:block; position:relative; width:52px; height:52px; overflow:hidden; border-radius:50%; box-shadow:0 0 0 3px white,0 3px 14px #16190624 }
-.founder-chip img,.founder-story figure img { object-fit:cover; object-position:97.6% center }
-.founder-chip img { object-position:100% 50%; scale:1.32; transform-origin:50% 18% }
+.founder-chip img,.founder-story figure img { object-fit:cover; object-position:50% 86% }
+.founder-chip img { object-position:50% 23%; scale:1.44; transform-origin:center }
 .founder-chip strong,.founder-chip small { display:block }
 .founder-chip strong { font:730 18px/1.2 var(--display); letter-spacing:-.03em }
 .founder-chip small { color:var(--text-secondary); margin-top:2px; font-size:14px }
@@ -837,11 +837,11 @@ html:has(#mobile-nav[open]) { overflow:hidden }
 .brand-index button:nth-child(4) { text-transform:uppercase }
 .brand-index button:hover,.brand-index button[aria-pressed=true] { color:var(--text-primary); box-shadow:inset 0 -4px var(--lime) }
 .brand-index button:focus-visible { outline-offset:-2px }
-.founder-story { display:grid; grid-template-columns:34% minmax(0,1fr); align-items:center; gap:8%; padding-block:clamp(60px,7vw,116px); border-top:1px solid var(--border); scroll-margin-top:78px }
-.founder-story figure { position:relative; aspect-ratio:.665; max-width:370px; width:100%; margin:auto; border-radius:24px; overflow:hidden; background:#ecf9a2; box-shadow:10px 10px var(--lime) }
-.founder-story figcaption { position:absolute; left:6%; bottom:5%; font:500 13px var(--font-mono); color:white }
+.founder-story { display:grid; grid-template-columns:37% minmax(0,1fr); align-items:center; gap:6%; padding-block:clamp(60px,7vw,116px); border-top:1px solid var(--border); scroll-margin-top:78px }
+.founder-story figure { position:relative; aspect-ratio:.67; max-width:395px; width:100%; margin:auto; border-radius:24px; overflow:hidden; background:#ecf9a2; box-shadow:10px 10px var(--lime) }
+.founder-story>div { min-width:0 }
 .founder-story h2,.client-bar h2 { font:740 clamp(46px,5.1vw,88px)/1.04 var(--display); letter-spacing:-.061em }
-.founder-story h2 { margin:22px 0 }
+.founder-story h2 { margin:18px 0; font-size:clamp(38px,4.85vw,76px); text-wrap:balance }
 .founder-story p,.client-detail p { max-width:53ch; font-size:clamp(17px,1.35vw,21px); line-height:1.55; color:var(--text-secondary); margin-top:12px }
 .founder-facts,.founder-story nav,.founder-story a,.client-name a,.slide-controls,.client-bar { display:flex; align-items:center; gap:12px }
 .founder-facts { justify-content:space-between; margin:26px 0; border-block:1px solid var(--border); padding:16px 0 }
@@ -883,7 +883,7 @@ html:has(#mobile-nav[open]) { overflow:hidden }
  .brand-index { padding:0 0 14px; gap:24px }
  .brand-heading { padding-top:15px }
  .founder-story { grid-template-columns:1fr; gap:40px }
- .founder-story figure { width:78%; max-width:300px }
+ .founder-story figure { width:87%; max-width:320px }
  .founder-story nav { gap:8px }
  .founder-story nav a { gap:6px }
  .founder-facts strong span { display:block; font-size:14px }
