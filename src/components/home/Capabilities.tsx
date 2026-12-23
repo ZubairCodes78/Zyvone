@@ -4,7 +4,7 @@ import { Arrow } from '../ui/Arrow'
 const services = [
   ['SaaS development', 'Launch your first paid product with onboarding, billing and customer dashboards.', 'saas-development', 'toolmatic', 'Toolmatic'],
   ['AI automation', 'Sort incoming requests, identify sales opportunities and pass exceptions to a human.', 'ai-automation', 'ai-lead-qualifier', 'Lead qualifier'],
-  ['Internal tools', 'Bring quotes, approvals and operations together in one workspace.', 'custom-software-development', 'al-raheem-engineering', 'Al Raheem'],
+  ['Internal tools', 'Bring quotes, approvals and operations together in one workspace.', 'internal-tools', 'al-raheem-engineering', 'Al Raheem'],
   ['E-commerce', 'Connect your storefront with inventory, checkout and local delivery.', 'ecommerce-development', 'wearomnia', 'WearOmnia'],
   ['Mobile apps', 'Give your customers an app that works wherever they are, including offline.', 'mobile-app-development', 'paletrix', 'Paletrix'],
 ]

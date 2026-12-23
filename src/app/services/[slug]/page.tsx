@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { ServiceDetailView } from '@/components/services/ServiceDetailView'
 import { getAllServices, getServiceBySlug } from '@/lib/services'
-import { projects } from '@/lib/projects'
+import { offers } from '@/lib/studio'
 
 export async function generateStaticParams() {
   const allServices = getAllServices()
@@ -25,14 +25,14 @@ export async function generateMetadata({
   }
 
   return {
-    title: service.seoTitle,
-    description: service.seoDescription,
+    title: service.title,
+    description: offers[service.slug][0],
     alternates: {
       canonical: `https://zyvone.site/services/${service.slug}`,
     },
     openGraph: {
       title: `${service.title} | ZYVONE`,
-      description: service.seoDescription,
+      description: offers[service.slug][0],
       url: `https://zyvone.site/services/${service.slug}`,
       siteName: 'ZYVONE',
     },
@@ -50,23 +50,5 @@ export default async function DynamicServicePage({
     notFound()
   }
 
-  const related = projects.filter((p) => service.relatedProjectSlugs.includes(p.slug))
-
-  return (
-    <ServiceDetailView
-      slug={service.slug}
-      title={service.title}
-      eyebrow={service.eyebrow}
-      primaryKeyword={service.primaryKeyword}
-      subtitle={service.subtitle}
-      overview={service.overview}
-      whatWeBuild={service.whatWeBuild}
-      problems={service.problems}
-      capabilities={service.capabilities}
-      approach={service.approach}
-      technologies={service.technologies}
-      relatedProjects={related}
-      faqs={service.faqs}
-    />
-  )
+  return <ServiceDetailView service={service} />
 }

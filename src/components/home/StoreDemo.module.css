@@ -1,0 +1,36 @@
+.scene { width:100%; container-type:inline-size; position:relative; isolation:isolate }
+.stage { height:91cqw; position:relative; display:grid; place-items:center }
+.stage::before { content:""; position:absolute; z-index:-1; width:97%; height:71%; background:linear-gradient(135deg,#ecfd90,#c8f500 67%,#aac917); border-radius:50%; transform:rotate(-24deg); box-shadow:inset 2px 3px 2px #ffffffa6,0 5px 0 #afcb31,0 24px 50px #929c382b }
+.phone { position:relative; width:44%; background:#fff; border:1cqw solid #171810; border-radius:6.3cqw; box-shadow:0 0 0 2px #a0a098,0 0 0 3px #30312b,1cqw 1.2cqw 1.5cqw #37390c20,2cqw 5cqw 7cqw #27280236; transform:rotate(7deg); transition:transform .6s var(--ease-out) }
+.photo { position:relative; height:51cqw; overflow:hidden; border-radius:5.2cqw 5.2cqw 0 0 }
+.photo img { object-fit:cover; object-position:50% 0 }
+.photo span { position:absolute; bottom:2cqw; left:2cqw; border-radius:20px; padding:.7cqw 1.6cqw; color:#fff; background:#12130ed9; font:600 max(10px,1.65cqw) var(--body); letter-spacing:.06em; text-transform:uppercase }
+.product { padding:2cqw 2.6cqw 2.6cqw }
+.stage strong { display:block; font:700 max(13px,2.7cqw)/1.2 var(--display); letter-spacing:-.035em }
+.product strong { font-size:max(14px,3.1cqw) }
+.stage small { display:block; font:500 max(11px,2cqw)/1.55 var(--body); color:#58594f }
+.product button { width:100%; display:flex; align-items:center; justify-content:center; gap:1.5cqw; border-radius:3.5cqw; min-height:max(46px,8.4cqw); font-weight:700; font-size:max(13px,2.5cqw); margin-top:1.8cqw; background:#10110e; color:#fff; cursor:pointer }
+.product button span { color:var(--lime) }
+.stock,.update { position:absolute; display:flex; gap:1.7cqw; align-items:center; padding:2cqw 2.6cqw; border-radius:2.5cqw; background:#fff; box-shadow:0 14px 42px #34341729; transition:transform .5s var(--ease-out); pointer-events:none }
+.stock { left:1%; top:27%; transform:rotate(-5deg) }
+.update { right:0; bottom:26%; transform:rotate(4deg) }
+.stage svg { width:6.5cqw; height:6.5cqw; padding:1.3cqw; background:#eafb96; border-radius:50%; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round }
+.stage[data-ordered=true] .update { background:#16180f; color:white; transform:translateY(-10%) }
+.stage[data-ordered=true] .update small { color:#eee }
+.stage[data-ordered=true] svg { background:var(--lime); color:black }
+.stage[data-ordered=true] .phone { transform:rotate(1deg) }
+@media (hover:hover) { .phone:hover { transform:rotate(0) } }
+@container (max-width:470px) {
+  .stage { height:max(108cqw,370px) }
+  .phone { width:max(53%,185px); transform:rotate(3deg) }
+  .photo { height:max(62cqw,212px) }
+  .stock { left:-2%; top:21% }
+  .update { right:-2%; bottom:39% }
+  .stage strong { font-size:13px }
+  .product strong { font-size:16px }
+  .stage svg { min-width:24px; min-height:24px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage * { transition:none }
+  .stage .phone,.stage .update,.stage .stock { transform:none!important }
+}

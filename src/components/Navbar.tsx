@@ -8,7 +8,7 @@ import { Arrow } from './ui/Arrow'
 
 const links = [
   ['Work', '/work'], ['Services', '/services'], ['About', '/about'],
-  ['Story', '/story'], ['Journal', '/journal'], ['Social', '/social'],
+  ['Journal', '/journal'],
 ]
 
 export default function Navbar() {
@@ -31,7 +31,7 @@ export default function Navbar() {
     <header className="mast">
       <div className="wrap mast-inner">
         <Link href="/" className="wordmark" aria-label="ZYVONE home">
-          <Image src="/favicon.png" width={40} height={40} className="brightness-0" alt="" />
+          <Image src="/brand-mark.png" width={40} height={40} className="brightness-0" alt="" />
           ZYVONE
         </Link>
         <nav aria-label="Main navigation">{items}</nav>

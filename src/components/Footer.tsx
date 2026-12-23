@@ -13,7 +13,7 @@ export default function Footer() {
           <div className="md:col-span-6 flex flex-col justify-start">
             <Link href="/" className="inline-flex items-center gap-2.5 mb-3 group focus-visible:outline-2 focus-visible:outline-[var(--accent)] rounded">
               <Image
-                src="/favicon.png"
+                src="/brand-mark.png"
                 alt="ZYVONE"
                 width={28}
                 height={28}

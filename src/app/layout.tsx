@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s — ZYVONE",
   },
   description:
-    "ZYVONE is a digital product studio and software technology company building SaaS products, web applications, AI systems, and automated infrastructure for ambitious founders and enterprises.",
+    "ZYVONE designs and builds SaaS platforms, mobile apps, online stores and AI automations for founders.",
   keywords: [
     "ZYVONE",
     "web development agency",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     siteName: "ZYVONE",
     title: "ZYVONE — Digital Product Studio | Software, SaaS & AI Development",
     description:
-      "ZYVONE is a digital product studio and software technology company building SaaS products, web applications, AI systems, and automated infrastructure.",
+      "ZYVONE designs and builds SaaS platforms, mobile apps, online stores and AI automations for founders.",
     images: [
       {
         url: "https://zyvone.site/og-image.png",
@@ -70,9 +70,9 @@ export const metadata: Metadata = {
     images: ["https://zyvone.site/og-image.png"],
   },
   icons: {
-    icon: "/favicon.png",
+    icon: { url: "/favicon.png", sizes: "192x192", type: "image/png" },
     shortcut: "/favicon.png",
-    apple: "/apple-touch-icon.png",
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
   manifest: "/manifest.json",
   robots: {
@@ -104,7 +104,7 @@ export default function RootLayout({
     url: "https://zyvone.site",
     logo: "https://zyvone.site/favicon.png",
     description:
-      "ZYVONE is a digital product studio and software technology company building SaaS products, web applications, AI systems, and automated infrastructure.",
+      "ZYVONE designs and builds SaaS platforms, mobile apps, online stores and AI automations for founders.",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Lahore",

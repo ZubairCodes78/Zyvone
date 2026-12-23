@@ -5,7 +5,7 @@ export function FinalCTA() {
   return (
     <section className="outro">
       <div className="wrap split-heading">
-        <h2>What’s <em>next?</em></h2>
+        <h2>Have a <em>project?</em></h2>
         <Link className="ink-link" href="/contact">Start a project <Arrow /></Link>
       </div>
     </section>

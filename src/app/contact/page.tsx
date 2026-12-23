@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useForm, SubmitHandler } from 'react-hook-form'
 import { Arrow } from '@/components/ui/Arrow'
@@ -20,6 +20,7 @@ export default function ContactPage() {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
 
   } = useForm<ContactFormData>({
@@ -28,6 +29,21 @@ export default function ContactPage() {
       budgetNote: 'Not sure yet',
     },
   })
+
+  useEffect(() => {
+    const service = new URLSearchParams(window.location.search).get('service')
+    if (!service) return
+    const labels: Record<string,string> = {
+      'ai-automation':'AI & Workflow Automation', 'ai-agent-development':'AI & Workflow Automation',
+      'ai-development':'AI & Workflow Automation', 'business-automation':'AI & Workflow Automation',
+      'saas-development':'Digital Platform / SaaS', 'saas-mvp-development':'Digital Platform / SaaS',
+      'ecommerce-development':'E-commerce & Commerce Systems', 'web-application-development':'Full-stack Web Application',
+    }
+    if (/^[a-z-]{1,50}$/.test(service)) {
+      setValue('primaryNeed', labels[service] || 'Build a software system')
+      setValue('message', 'I’m interested in ' + service.replaceAll('-', ' ').replace('saas','SaaS').replace('ai ', 'AI ').replace('ui ux', 'UI/UX') + '. ')
+    }
+  }, [setValue])
 
   const onSubmit: SubmitHandler<ContactFormData> = data => {
     setDraft([
@@ -42,7 +58,7 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="pt-28 md:pt-36 pb-24 md:pb-36 px-6 md:px-12 lg:px-16 max-w-[var(--max-w-content)] mx-auto">
+    <div className="wrap inner contact">
       {/* Header */}
       <section className="max-w-[var(--max-w-hero)] mb-10 pb-10 border-b border-[var(--border)]">
         <span className="eyebrow-label block mb-4">START A PROJECT</span>
@@ -73,14 +89,14 @@ export default function ContactPage() {
               aria-label="Email us at zubair@zyvone.site"
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="eyebrow-label text-[11px] text-[var(--accent)]">EMAIL — PRIMARY</span>
+                <span className="eyebrow-label text-[11px] text-[var(--accent)]">Email</span>
                 <span className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors duration-200">→</span>
               </div>
               <p className="font-sans font-semibold text-[18px] text-[var(--text-primary)] mb-1">
                 zubair@zyvone.site
               </p>
               <p className="font-sans text-[13px] text-[var(--text-secondary)] leading-relaxed">
-                Architecture consultations, RFPs, and strategic partnerships. Responses within 24 hours.
+                Send a project outline, reference links or a proposal request.
               </p>
             </a>
 
@@ -93,7 +109,7 @@ export default function ContactPage() {
               aria-label="Message on WhatsApp — +92 316 7697273"
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="eyebrow-label text-[11px] text-[var(--text-secondary)]">WHATSAPP / DIRECT MESSAGE</span>
+                <span className="eyebrow-label text-[11px] text-[var(--text-secondary)]">WhatsApp</span>
                 <span className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors duration-200">→</span>
               </div>
               <p className="font-sans font-semibold text-[18px] text-[var(--text-primary)] mb-1">
@@ -111,7 +127,7 @@ export default function ContactPage() {
                 15-Min Discovery Call
               </p>
               <p className="font-sans text-[13px] text-[var(--text-secondary)] mb-4 leading-relaxed">
-                Discuss system scope, data models, or timeline directly with the technical founders.
+                Talk through your priorities with a founder.
               </p>
               <Link
                 href="/book-call"
@@ -239,7 +255,7 @@ export default function ContactPage() {
 
                 <div>
                   <label htmlFor="contact-budget" className="eyebrow-label block mb-2 text-[11px]">
-                    APPROXIMATE BUDGET RANGE *
+                    ESTIMATED BUDGET *
                   </label>
                   <select
                     id="contact-budget"
@@ -252,7 +268,7 @@ export default function ContactPage() {
                     <option value="$15k – $40k">$15,000 – $40,000 — Full-scale platform build</option>
                     <option value="$40k – $100k">$40,000 – $100,000 — Enterprise infrastructure</option>
                     <option value="$100k+">$100,000+ — Strategic long-term engagement</option>
-                    <option value="Not sure yet">Not sure yet — let&apos;s scope it together</option>
+                    <option value="Not sure yet">Not sure yet</option>
                   </select>
                 </div>
 

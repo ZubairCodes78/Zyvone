@@ -131,7 +131,7 @@ export default function ArticleReadingClient({
       </article>
 
       {/* End-of-Article Author Card (compact) */}
-      <div className="max-w-[var(--max-w-text)] mx-auto p-6 md:p-8 rounded-[var(--radius-lg)] bg-[var(--bg-elevated)] border border-[var(--border)] mb-16 flex items-center justify-between gap-4">
+      <div className="max-w-[var(--max-w-text)] mx-auto p-6 md:p-8 rounded-[var(--radius-lg)] bg-[var(--bg-elevated)] border border-[var(--border)] mb-16 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-full bg-[var(--bg)] border border-[var(--border-strong)] text-[var(--accent)] flex items-center justify-center font-mono font-bold text-[18px] flex-shrink-0">
             Z
@@ -145,7 +145,7 @@ export default function ArticleReadingClient({
             </p>
           </div>
         </div>
-        <Link href="/contact" className="btn-ghost text-[12px] whitespace-nowrap flex-shrink-0">
+        <Link href="/contact" className="btn-ghost">
           <span>Discuss scope →</span>
         </Link>
       </div>

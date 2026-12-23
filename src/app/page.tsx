@@ -14,7 +14,7 @@ export default function Home() {
     name: 'ZYVONE',
     url: 'https://zyvone.site',
     description:
-      'ZYVONE is a digital product studio and software technology company building SaaS products, web applications, AI systems, and automated infrastructure.',
+      'ZYVONE designs and builds SaaS platforms, mobile apps, online stores and AI automations for founders.',
     publisher: {
       '@id': 'https://zyvone.site/#organization',
     },
