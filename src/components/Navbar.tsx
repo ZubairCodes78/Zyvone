@@ -31,7 +31,7 @@ export default function Navbar() {
     <header className="mast">
       <div className="wrap mast-inner">
         <Link href="/" className="wordmark" aria-label="ZYVONE home">
-          <Image src="/brand-mark.png" width={40} height={40} className="brightness-0" alt="" />
+          <Image unoptimized src="/previews/mark.webp" width={40} height={40} className="brightness-0" alt="" />
           ZYVONE
         </Link>
         <nav aria-label="Main navigation">{items}</nav>

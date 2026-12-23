@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
+import { ProjectPreview } from '@/components/ProjectPreview'
 import { useState } from 'react'
 import { Arrow } from '../ui/Arrow'
 
@@ -31,7 +31,7 @@ const cases = [
 export function WorkShowcase() {
   const [index, select] = useState(0)
   const item = cases[index]
-  const href = '/work/' + item.slug
+  const href = '/?project=' + item.slug
   return (
     <section className="wrap highlights" id="selected" aria-label="Featured projects">
       <div className="case-chooser">
@@ -47,7 +47,7 @@ export function WorkShowcase() {
       </div>
       <div className="spotlight" aria-live="polite">
         <Link className="work-piece" href={href} scroll={false} aria-label={'View ' + item.name + ' case study'}>
-          <Image key={item.slug} src={'/images/' + item.slug + '.png'} fill alt={item.name + ' product preview'} sizes="(max-width: 760px) 90vw, (max-width: 1480px) 55vw, 825px" />
+          <ProjectPreview key={item.slug} src={'/images/' + item.slug + '.png'} alt={item.name + ' product preview'} sizes="(max-width: 760px) 90vw, (max-width: 1480px) 55vw, 825px" />
           <span><Arrow /></span>
         </Link>
         <div className="case-copy">

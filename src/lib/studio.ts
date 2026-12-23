@@ -33,3 +33,20 @@ export const stories: Record<string, [string, string, string]> = {
   'ai-sales-intelligence-agent': ['Sales support', 'A single lead score hid details like budget, objections and timing.', 'The assistant brings buying signals together and suggests a next step for the account owner.'],
   'ai-research-decision-agent': ['Research workflow', 'Teams needed to turn a broad question into a set of options they could compare.', 'The workflow breaks a question into smaller research tasks and brings the findings into a decision brief.'],
 }
+
+export const journeys: Record<string, [string,string,string]> = {
+  wearomnia: ['Browse the collection', 'Check sizing on WhatsApp', 'Order as a guest and pay on delivery'],
+  'amin-raisat-hosiery': ['Explore the catalogue', 'Choose retail or wholesale', 'Buy online or request bulk pricing'],
+  toolmatic: ['Search for a tool', 'Enter the data', 'Use the result without signing up'],
+  pdfmaster: ['Choose a PDF tool', 'Process files in the browser', 'Save the finished document'],
+  'cantt-dental-care': ['Find a treatment', 'Check the clinic location', 'Request an appointment'],
+  'al-raheem-engineering': ['Browse machinery', 'Compare specifications', 'Request a quote for a model'],
+  paletrix: ['Choose a photo', 'Extract the colours', 'Save the palette offline'],
+  snake: ['Start a game', 'Steer with keys or swipes', 'Collect food and avoid collisions'],
+  dresiva: ['Choose preferred colours', 'Check the local weather', 'Review outfit suggestions'],
+  'whatsapp-automation': ['An order changes status', 'The system selects a message', 'The customer gets a WhatsApp update'],
+  'ai-lead-qualifier': ['An enquiry arrives', 'The assistant checks buying intent', 'Sales reviews the priority queue'],
+  'ai-content-generator': ['Write a brief', 'Generate drafts for each channel', 'Review the copy before publishing'],
+  'ai-sales-intelligence-agent': ['Gather sales notes', 'Identify timing and objections', 'Review the suggested follow-up'],
+  'ai-research-decision-agent': ['Define the question', 'Research the options', 'Compare findings in a brief'],
+}

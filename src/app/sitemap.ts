@@ -4,72 +4,72 @@ import { articles } from '@/lib/articles'
 import { services } from '@/lib/services'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://zyvone.site'
+  const baseUrl = 'https://www.zyvone.site'
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date('2026-03-01'),
+      lastModified: new Date('2026-12-23'),
       changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
       url: `${baseUrl}/services`,
-      lastModified: new Date('2026-03-01'),
+      lastModified: new Date('2026-12-23'),
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/work`,
-      lastModified: new Date('2026-03-01'),
+      lastModified: new Date('2026-12-23'),
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/applications`,
-      lastModified: new Date('2026-03-01'),
+      lastModified: new Date('2026-12-23'),
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/ai-agents`,
-      lastModified: new Date('2026-03-01'),
+      lastModified: new Date('2026-12-23'),
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: new Date('2026-02-15'),
+      lastModified: new Date('2026-12-23'),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/story`,
-      lastModified: new Date('2026-02-15'),
+      lastModified: new Date('2026-12-23'),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/journal`,
-      lastModified: new Date('2026-03-01'),
+      lastModified: new Date('2026-12-23'),
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: new Date('2026-02-15'),
+      lastModified: new Date('2026-12-23'),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/book-call`,
-      lastModified: new Date('2026-02-15'),
+      lastModified: new Date('2026-12-23'),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/social`,
-      lastModified: new Date('2026-02-15'),
+      lastModified: new Date('2026-12-23'),
       changeFrequency: 'monthly',
       priority: 0.7,
     },
@@ -96,7 +96,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const projectRoutes: MetadataRoute.Sitemap = projects.map((p) => ({
     url: `${baseUrl}/work/${p.slug}`,
-    lastModified: new Date('2026-02-15'),
+    lastModified: new Date('2026-12-23'),
     changeFrequency: 'monthly',
     priority: 0.8,
   }))

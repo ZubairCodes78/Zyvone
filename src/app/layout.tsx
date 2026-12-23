@@ -21,16 +21,16 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://zyvone.site"),
+  metadataBase: new URL("https://www.zyvone.site"),
   alternates: {
-    canonical: "https://zyvone.site",
+    canonical: "https://www.zyvone.site",
   },
   title: {
-    default: "ZYVONE — Digital Product Studio | Software, SaaS & AI Development",
+    default: "ZYVONE | SaaS Development, Mobile Apps & AI Automation",
     template: "%s — ZYVONE",
   },
   description:
-    "ZYVONE designs and builds SaaS platforms, mobile apps, online stores and AI automations for founders.",
+    "ZYVONE builds SaaS products, mobile apps and online stores for founders. Explore our projects and see how we automate sales, orders and customer support.",
   keywords: [
     "ZYVONE",
     "web development agency",
@@ -43,22 +43,22 @@ export const metadata: Metadata = {
     "digital product studio",
     "software house Pakistan",
   ],
-  authors: [{ name: "ZYVONE", url: "https://zyvone.site" }],
+  authors: [{ name: "ZYVONE", url: "https://www.zyvone.site" }],
   creator: "ZYVONE",
   publisher: "ZYVONE",
   openGraph: {
     type: "website",
-    url: "https://zyvone.site",
+    url: "https://www.zyvone.site",
     siteName: "ZYVONE",
-    title: "ZYVONE — Digital Product Studio | Software, SaaS & AI Development",
+    title: "ZYVONE | SaaS Development, Mobile Apps & AI Automation",
     description:
-      "ZYVONE designs and builds SaaS platforms, mobile apps, online stores and AI automations for founders.",
+      "ZYVONE builds SaaS products, mobile apps and online stores for founders. Explore our projects and see how we automate sales, orders and customer support.",
     images: [
       {
-        url: "https://zyvone.site/og-image.png",
+        url: "https://www.zyvone.site/og-image.png",
         width: 1200,
         height: 630,
-        alt: "ZYVONE — Digital Product Studio | Software, SaaS & AI Development",
+        alt: "ZYVONE | SaaS Development, Mobile Apps & AI Automation",
       },
     ],
     locale: "en_US",
@@ -67,11 +67,11 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@zyvone12",
     creator: "@zyvone12",
-    images: ["https://zyvone.site/og-image.png"],
+    images: ["https://www.zyvone.site/og-image.png"],
   },
   icons: {
-    icon: { url: "/favicon.png", sizes: "192x192", type: "image/png" },
-    shortcut: "/favicon.png",
+    icon: { url: "/app-icon.png", sizes: "512x512", type: "image/png" },
+    shortcut: "/favicon.ico",
     apple: { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
   manifest: "/manifest.json",
@@ -99,12 +99,12 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": "https://zyvone.site/#organization",
+    "@id": "https://www.zyvone.site/#organization",
     name: "ZYVONE",
-    url: "https://zyvone.site",
-    logo: "https://zyvone.site/favicon.png",
+    url: "https://www.zyvone.site",
+    logo: "https://www.zyvone.site/app-icon.png",
     description:
-      "ZYVONE designs and builds SaaS platforms, mobile apps, online stores and AI automations for founders.",
+      "ZYVONE builds SaaS products, mobile apps and online stores for founders. Explore our projects and see how we automate sales, orders and customer support.",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Lahore",
@@ -135,7 +135,7 @@ export default function RootLayout({
     founder: [
       {
         "@type": "Person",
-        "@id": "https://zyvone.site/#zubair",
+        "@id": "https://www.zyvone.site/#zubair",
         name: "Muhammad Zubair",
         jobTitle: "Founder, ZYVONE | Full-Stack SaaS & AI Developer",
         sameAs: [
@@ -148,7 +148,7 @@ export default function RootLayout({
       },
       {
         "@type": "Person",
-        "@id": "https://zyvone.site/#hashir",
+        "@id": "https://www.zyvone.site/#hashir",
         name: "Hashir Ahmad",
         jobTitle: "Co-Founder, ZYVONE | Marketing Strategist & Web Developer",
         sameAs: [

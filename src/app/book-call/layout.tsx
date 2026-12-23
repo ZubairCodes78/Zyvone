@@ -4,16 +4,16 @@ export const metadata: Metadata = {
   title: 'Book an Engineering Discovery & Systems Audit Call | ZYVONE',
   description: 'Schedule a focused 30-minute technical architecture and systems audit session with ZYVONE. Uncover operational bottlenecks and map high-leverage software solutions.',
   alternates: {
-    canonical: 'https://zyvone.site/book-call',
+    canonical: 'https://www.zyvone.site/book-call',
   },
   openGraph: {
     title: 'Book an Engineering Discovery & Systems Audit Call | ZYVONE',
     description: 'Schedule a focused 30-minute technical architecture and systems audit session with ZYVONE. Uncover operational bottlenecks and map high-leverage software solutions.',
-    url: 'https://zyvone.site/book-call',
+    url: 'https://www.zyvone.site/book-call',
     siteName: 'ZYVONE',
     images: [
       {
-        url: 'https://zyvone.site/og-image.png',
+        url: 'https://www.zyvone.site/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Book an Engineering Discovery Call with ZYVONE',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Book an Engineering Discovery & Systems Audit Call | ZYVONE',
     description: 'Schedule a focused 30-minute technical architecture and systems audit session with ZYVONE. Uncover operational bottlenecks and map high-leverage software solutions.',
-    images: ['https://zyvone.site/og-image.png'],
+    images: ['https://www.zyvone.site/og-image.png'],
   },
 }
 

@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: 'Terms of Service',
   description: 'ZYVONE terms of service outlining our client engagement terms, intellectual property, and engineering services agreements.',
   alternates: {
-    canonical: 'https://zyvone.site/terms',
+    canonical: 'https://www.zyvone.site/terms',
   },
 }
 

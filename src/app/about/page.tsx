@@ -1,3 +1,4 @@
+import { SocialIcon } from '@/components/ui/SocialIcon'
 import Link from 'next/link'
 import { founderSocials, coFounderSocials } from '@/lib/socials'
 import { Process } from '@/components/home/Process'
@@ -26,7 +27,7 @@ export default function About() {
           <div className="studio-label">{person.role}</div>
           <h2>{person.name}</h2><p>{person.bio}</p>
           <div className="filters">{Object.entries(person.links).map(([label,url])=>
-            <a key={label} href={url} target="_blank" rel="noopener noreferrer">{label}<Arrow /></a>)}</div>
+            <a key={label} href={url} target="_blank" rel="noopener noreferrer"><SocialIcon name={label} />{label}</a>)}</div>
         </section>)}
       </div>
       <Link className="line-link" href="/story">Read our story <Arrow /></Link>

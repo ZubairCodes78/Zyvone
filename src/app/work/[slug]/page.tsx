@@ -24,15 +24,15 @@ export async function generateMetadata({
   return {
     title: pageTitle,
     description: pageDescription,
-    alternates: { canonical: `https://zyvone.site/work/${project.slug}` },
+    alternates: { canonical: `https://www.zyvone.site/work/${project.slug}` },
     openGraph: {
       title: `${project.name} | ZYVONE Case Study`,
       description: pageDescription,
-      url: `https://zyvone.site/work/${project.slug}`,
+      url: `https://www.zyvone.site/work/${project.slug}`,
       siteName: 'ZYVONE',
       images: [
         {
-          url: `https://zyvone.site${project.heroImage}`,
+          url: `https://www.zyvone.site${project.heroImage}`,
           width: 1200,
           height: 675,
           alt: project.name,
@@ -43,7 +43,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: `${project.name} | ZYVONE Case Study`,
       description: pageDescription,
-      images: [`https://zyvone.site${project.heroImage}`],
+      images: [`https://www.zyvone.site${project.heroImage}`],
     },
   }
 }
@@ -61,7 +61,6 @@ export default async function CaseStudyPage({
   const prevProject = projects[(currentIndex - 1 + projects.length) % projects.length]
   const nextProject = projects[(currentIndex + 1) % projects.length]
 
-  const isAppOrAgent = project.portfolioCategory === 'applications' || project.portfolioCategory === 'ai-agents'
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -71,45 +70,39 @@ export default async function CaseStudyPage({
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://zyvone.site',
+        item: 'https://www.zyvone.site',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Work',
-        item: 'https://zyvone.site/work',
+        item: 'https://www.zyvone.site/work',
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: project.name || project.shortTitle,
-        item: `https://zyvone.site/work/${project.slug}`,
+        item: `https://www.zyvone.site/work/${project.slug}`,
       },
     ],
   }
 
   const projectSchema = {
     '@context': 'https://schema.org',
-    '@type': isAppOrAgent ? 'SoftwareApplication' : 'CreativeWork',
-    '@id': `https://zyvone.site/work/${project.slug}#case-study`,
+    '@type': 'CreativeWork',
+    '@id': `https://www.zyvone.site/work/${project.slug}#case-study`,
     name: project.name,
     headline: stories[project.slug][0],
     description: stories[project.slug][2],
-    url: `https://zyvone.site/work/${project.slug}`,
-    image: `https://zyvone.site${project.heroImage}`,
+    url: `https://www.zyvone.site/work/${project.slug}`,
+    image: `https://www.zyvone.site${project.heroImage}`,
     inLanguage: 'en',
     creator: {
-      '@id': 'https://zyvone.site/#organization',
+      '@id': 'https://www.zyvone.site/#organization',
     },
     publisher: {
-      '@id': 'https://zyvone.site/#organization',
+      '@id': 'https://www.zyvone.site/#organization',
     },
-    ...(isAppOrAgent
-      ? {
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web, Cloud',
-      }
-      : {}),
     ...(project.link ? { sameAs: project.link } : {}),
   }
 

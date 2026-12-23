@@ -1,10 +1,10 @@
+import { SocialIcon } from '@/components/ui/SocialIcon'
 import { agencySocials as studio, founderSocials as founder, coFounderSocials as partner } from '@/lib/socials'
-import { Arrow } from '@/components/ui/Arrow'
 import { FinalCTA } from '@/components/home/FinalCTA'
 
 export const metadata = { title:'Social links', alternates:{canonical:'/social'} }
 const groups = [
-  {name:'ZYVONE', links:{ Instagram:studio.instagram, LinkedIn:studio.linkedin, Facebook:studio.facebook, X:studio.x }},
+  {name:'ZYVONE', links:{ WhatsApp:"https://wa.me/923167697273", Instagram:studio.instagram, LinkedIn:studio.linkedin, Facebook:studio.facebook, X:studio.x }},
   {name:'Muhammad Zubair', links:{ Instagram:founder.instagram, YouTube:founder.youtube, LinkedIn:founder.linkedin, GitHub:founder.github, X:founder.x }},
   {name:'Hashir Ahmad', links:{ Instagram:partner.instagram, LinkedIn:partner.linkedin, X:partner.x }},
 ]
@@ -19,7 +19,7 @@ export default function Social() {
         <h2>{group.name}</h2>
         <div className="filters">
           {Object.entries(group.links).map(([name,url])=>
-            <a href={url} key={name} target="_blank" rel="noopener noreferrer">{name}<Arrow /></a>)}
+            <a href={url} key={name} target="_blank" rel="noopener noreferrer"><SocialIcon name={name} />{name}</a>)}
         </div>
       </section>)}
     </div>

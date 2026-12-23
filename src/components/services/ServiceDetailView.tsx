@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Image from 'next/image'
+import { ProjectPreview } from '@/components/ProjectPreview'
 import { offers } from '@/lib/studio'
 import { projects } from '@/lib/projects'
 import type { ServiceItem } from '@/lib/services'
@@ -9,7 +9,7 @@ export function ServiceDetailView({ service }: { service: ServiceItem }) {
   const [intro, scope, question, answer] = offers[service.slug]
   const feature = ({'ai-automation':'ai-lead-qualifier','ai-agent-development':'ai-research-decision-agent','business-automation':'whatsapp-automation'} as Record<string,string>)[service.slug] || service.relatedProjectSlugs[0]
   const project = projects.find(item => item.slug === feature)
-  const schema = { '@context':'https://schema.org', '@type':'Service', name:service.title, description:intro, provider:{ '@id':'https://zyvone.site/#organization' } }
+  const schema = { '@context':'https://schema.org', '@type':'Service', name:service.title, description:intro, provider:{ '@id':'https://www.zyvone.site/#organization' } }
   return (
     <article className="wrap inner">
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}} />
@@ -24,7 +24,7 @@ export function ServiceDetailView({ service }: { service: ServiceItem }) {
           </div>
         </div>
         {project && <Link className="editorial-link" href={'/work/'+project.slug}>
-          <div className="study-art"><Image fill src={project.heroImage} alt={project.name} sizes="(max-width:760px) 90vw, 600px" unoptimized={project.heroImage.endsWith('.svg')}/></div>
+          <div className="study-art"><ProjectPreview src={project.heroImage} alt={project.name} sizes="(max-width:760px) 90vw, 600px"/></div>
           <strong>{project.name} case study <Arrow /></strong>
         </Link>}
       </div>

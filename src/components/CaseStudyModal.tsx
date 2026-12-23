@@ -18,24 +18,10 @@ function CaseStudyModalContent() {
   const searchParams = useSearchParams()
   const router = useRouter()
 
-  // A direct case-study URL renders a full page. Later visits open the overlay.
-  const [isDirectLanding, setDirectLanding] = useState(() => pathname.startsWith('/work/'))
-  if (isDirectLanding && !pathname.startsWith('/work/')) {
-    setDirectLanding(false)
-  }
-
-  // Detect project slug from pathname (/work/[slug]) or query param (?project=[slug])
-  let activeSlug: string | null = null
-  if (pathname.startsWith('/work/')) {
-    const slugFromPath = pathname.replace('/work/', '').split('/')[0]
-    if (slugFromPath && projects.some((p) => p.slug === slugFromPath)) {
-      if (!isDirectLanding || searchParams.get('modal') === 'true') {
-        activeSlug = slugFromPath
-      }
-    }
-  } else if (searchParams.get('project')) {
-    activeSlug = searchParams.get('project')
-  }
+  // Keep canonical case studies as full pages, including client-side navigation.
+  const activeSlug = pathname.startsWith('/work/')
+    ? (searchParams.get('modal') === 'true' ? pathname.split('/')[2] : null)
+    : searchParams.get('project')
 
   const [displaySlug, setDisplaySlug] = useState<string | null>(activeSlug)
   const [contentKey, setContentKey] = useState(0)
@@ -133,7 +119,7 @@ function CaseStudyModalContent() {
     setDisplaySlug(slug)
     setContentKey((k) => k + 1)
     if (pathname.startsWith('/work/')) {
-      router.replace(`/work/${slug}`, { scroll: false })
+      router.replace(`/work/${slug}?modal=true`, { scroll: false })
     } else {
       router.replace(`${pathname}?project=${slug}`, { scroll: false })
     }

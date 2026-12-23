@@ -1,5 +1,6 @@
 'use client'
 
+import { SocialIcon } from '@/components/ui/SocialIcon'
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useForm, SubmitHandler } from 'react-hook-form'
@@ -109,7 +110,7 @@ export default function ContactPage() {
               aria-label="Message on WhatsApp — +92 316 7697273"
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="eyebrow-label text-[11px] text-[var(--text-secondary)]">WhatsApp</span>
+                <span className="eyebrow-label text-[11px] text-[var(--text-secondary)]"><SocialIcon name="WhatsApp" /> WhatsApp</span>
                 <span className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors duration-200">→</span>
               </div>
               <p className="font-sans font-semibold text-[18px] text-[var(--text-primary)] mb-1">
@@ -148,7 +149,7 @@ export default function ContactPage() {
                 <pre className="font-sans text-sm whitespace-pre-wrap break-words bg-[var(--bg)] p-4 rounded-xl">{draft}</pre>
                 <div className="flex flex-wrap gap-3">
                   <a href={`mailto:zubair@zyvone.site?subject=Project%20brief&body=${encodeURIComponent(draft)}`} className="btn-primary">Open email <Arrow /></a>
-                  <a href={`https://wa.me/923167697273?text=${encodeURIComponent(draft)}`} className="btn-ghost" target="_blank" rel="noopener noreferrer">Open WhatsApp <Arrow /></a>
+                  <a href={`https://wa.me/923167697273?text=${encodeURIComponent(draft)}`} className="btn-ghost" target="_blank" rel="noopener noreferrer"><SocialIcon name="WhatsApp" />Open WhatsApp</a>
                 </div>
                 <button type="button" className="underline cursor-pointer" onClick={() => setDraft('')}>Edit brief</button>
               </div>

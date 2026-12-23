@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'ZYVONE privacy policy outlining our principles on data collection, privacy-first processing, and client data protection.',
   alternates: {
-    canonical: 'https://zyvone.site/privacy',
+    canonical: 'https://www.zyvone.site/privacy',
   },
 }
 

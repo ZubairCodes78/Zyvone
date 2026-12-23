@@ -28,12 +28,12 @@ export async function generateMetadata({
     title: service.title,
     description: offers[service.slug][0],
     alternates: {
-      canonical: `https://zyvone.site/services/${service.slug}`,
+      canonical: `https://www.zyvone.site/services/${service.slug}`,
     },
     openGraph: {
       title: `${service.title} | ZYVONE`,
       description: offers[service.slug][0],
-      url: `https://zyvone.site/services/${service.slug}`,
+      url: `https://www.zyvone.site/services/${service.slug}`,
       siteName: 'ZYVONE',
     },
   }

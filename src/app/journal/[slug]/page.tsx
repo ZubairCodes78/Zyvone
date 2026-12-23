@@ -21,17 +21,17 @@ export async function generateMetadata({
     title: article.title,
     description: article.excerpt,
     alternates: {
-      canonical: `https://zyvone.site/journal/${article.slug}`,
+      canonical: `https://www.zyvone.site/journal/${article.slug}`,
     },
     openGraph: {
       title: `${article.title} — ZYVONE Journal`,
       description: article.excerpt,
       type: 'article',
-      url: `https://zyvone.site/journal/${article.slug}`,
+      url: `https://www.zyvone.site/journal/${article.slug}`,
       publishedTime: article.dateISO,
       images: [
         {
-          url: `https://zyvone.site${article.heroImage}`,
+          url: `https://www.zyvone.site${article.heroImage}`,
           width: 1200,
           height: 630,
           alt: article.title,
@@ -58,7 +58,7 @@ export default async function ArticlePage({
     '@type': 'Article',
     headline: article.title,
     description: article.excerpt,
-    image: `https://zyvone.site${article.heroImage}`,
+    image: `https://www.zyvone.site${article.heroImage}`,
     datePublished: article.dateISO,
     author: {
       '@type': 'Person',
@@ -71,7 +71,7 @@ export default async function ArticlePage({
       name: 'ZYVONE',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://zyvone.site/favicon.png',
+        url: 'https://www.zyvone.site/favicon.png',
       },
     },
   }

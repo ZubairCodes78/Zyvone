@@ -40,19 +40,19 @@ export default function WorkPage() {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://zyvone.site',
+        item: 'https://www.zyvone.site',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Work',
-        item: 'https://zyvone.site/work',
+        item: 'https://www.zyvone.site/work',
       },
     ],
   }
 
   return <>
-    <div className="wrap inner">
+    <div className="wrap inner work-index">
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}} />
       <div className="studio-label">Portfolio</div>
       <h1>Selected <em>work.</em></h1>

@@ -10,13 +10,13 @@ export default function Home() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    '@id': 'https://zyvone.site/#website',
+    '@id': 'https://www.zyvone.site/#website',
     name: 'ZYVONE',
-    url: 'https://zyvone.site',
+    url: 'https://www.zyvone.site',
     description:
-      'ZYVONE designs and builds SaaS platforms, mobile apps, online stores and AI automations for founders.',
+      'ZYVONE builds SaaS products, mobile apps and online stores for founders. Explore our projects and see how we automate sales, orders and customer support.',
     publisher: {
-      '@id': 'https://zyvone.site/#organization',
+      '@id': 'https://www.zyvone.site/#organization',
     },
   }
 
