@@ -24,7 +24,7 @@ export default function WAButton() {
   }, [])
 
   return (
-    <div
+    <div className="floating-chat"
       style={{
         position: 'fixed',
         bottom: '28px',
@@ -41,11 +41,11 @@ export default function WAButton() {
     >
       {/* Label tooltip — appears on hover */}
       <div style={{
-        background: '#0D1B4B',
+        background: '#10110d',
         border: '1px solid rgba(79,142,247,0.25)',
         backdropFilter: 'blur(12px)',
         color: '#FFFFFF',
-        fontFamily: 'var(--font-space), sans-serif',
+        fontFamily: 'var(--font-sans), sans-serif',
         fontSize: '13px',
         fontWeight: '500',
         padding: '8px 14px',

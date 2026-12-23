@@ -1,59 +1,19 @@
-import React from 'react'
-
-const principles = [
-  {
-    num: '01',
-    title: "Scope",
-    desc: "We map the user journey and agree on what the first release needs to do.",
-  },
-  {
-    num: '02',
-    title: "Prototype",
-    desc: "You click through the core flow and give feedback before we build the full system.",
-  },
-  {
-    num: '03',
-    title: "Launch",
-    desc: "We test on real devices, deploy the product and walk your team through it.",
-  },
+const steps = [
+  ['Scope', 'We map the customer journey and decide what belongs in the first release.', 'A feature list and build plan'],
+  ['Prototype', 'Try the main workflow on your phone or laptop before development starts.', 'A clickable prototype'],
+  ['Launch', 'We build, test on real devices and walk your team through the finished product.', 'A live product and handover'],
 ]
 
 export function Process() {
   return (
-    <section className="py-20 md:py-28 px-6 md:px-12 lg:px-16 max-w-[var(--max-w-content)] mx-auto border-t border-[var(--border)]">
-      <div className="max-w-[var(--max-w-hero)] mb-14">
-        <span className="eyebrow-label block mb-3">HOW WE WORK</span>
-        <h2
-          className="font-sans font-bold text-[var(--text-primary)] tracking-tight leading-[1.15]"
-          style={{ fontSize: 'var(--fs-h2)' }}
-        >
-          From idea to <span className="font-serif-accent">release.</span>
-        </h2>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {principles.map((item) => (
-          <div
-            key={item.num}
-            className="card-surface p-7 md:p-8 flex flex-col justify-between"
-          >
-            <div>
-              <span className="font-mono text-[14px] font-semibold text-[var(--accent)] block mb-4">
-                {item.num}
-              </span>
-              <h3
-                className="font-sans font-semibold text-[var(--text-primary)] tracking-tight mb-3"
-                style={{ fontSize: 'var(--fs-h3)' }}
-              >
-                {item.title}
-              </h3>
-              <p className="font-sans text-[15px] text-[var(--text-secondary)] leading-[1.65]">
-                {item.desc}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
+    <section className="wrap roadmap">
+      <div className="split-heading"><h2>How we <em>work.</em></h2></div>
+      <ol>{steps.map(([title, copy, handoff], i) => (
+        <li key={title}>
+          <span className="studio-label">Phase 0{i+1}</span>
+          <h3>{title}</h3><p>{copy}</p><strong>{handoff}</strong>
+        </li>
+      ))}</ol>
     </section>
   )
 }

@@ -32,6 +32,7 @@ export default function Footer() {
           <div className="md:col-span-6 flex flex-col md:items-end justify-start">
             <span className="eyebrow-mono mb-4 text-[11px]">Connect With Us</span>
             <div className="flex flex-wrap items-center gap-5">
+              <a className="text-sm font-medium py-3 hover:underline" href="https://wa.me/923167697273" target="_blank" rel="noopener noreferrer">WhatsApp →</a>
               <a
                 href={agencySocials.instagram}
                 target="_blank"
@@ -40,7 +41,7 @@ export default function Footer() {
                 aria-label="ZYVONE Instagram"
               >
                 <span>Instagram</span>
-                <span className="text-[var(--text-tertiary)]">↗</span>
+                <span className="text-[var(--text-tertiary)]">→</span>
               </a>
               <a
                 href={agencySocials.facebook}
@@ -58,7 +59,7 @@ export default function Footer() {
                   <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                 </svg>
                 <span>Facebook</span>
-                <span className="text-[var(--text-tertiary)]">↗</span>
+                <span className="text-[var(--text-tertiary)]">→</span>
               </a>
               <a
                 href={agencySocials.x}
@@ -68,7 +69,7 @@ export default function Footer() {
                 aria-label="ZYVONE X"
               >
                 <span>X</span>
-                <span className="text-[var(--text-tertiary)]">↗</span>
+                <span className="text-[var(--text-tertiary)]">→</span>
               </a>
               <a
                 href={agencySocials.linkedin}
@@ -78,7 +79,7 @@ export default function Footer() {
                 aria-label="ZYVONE LinkedIn"
               >
                 <span>LinkedIn</span>
-                <span className="text-[var(--text-tertiary)]">↗</span>
+                <span className="text-[var(--text-tertiary)]">→</span>
               </a>
             </div>
           </div>
@@ -151,7 +152,7 @@ export default function Footer() {
         {/* Copyright Row */}
         <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 font-mono text-[12px] text-[var(--text-tertiary)]">
           <p>© 2026 ZYVONE</p>
-          <p>Made by ZYVONE internally.</p>
+          <p>Lahore, Pakistan</p>
         </div>
       </div>
     </footer>

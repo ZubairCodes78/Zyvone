@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
 import { useForm, SubmitHandler } from 'react-hook-form'
-import { RevealWrapper } from '@/components/ui/RevealWrapper'
+import { Arrow } from '@/components/ui/Arrow'
 
 interface ContactFormData {
   name: string
@@ -16,51 +16,52 @@ interface ContactFormData {
 }
 
 export default function ContactPage() {
-  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+  const [draft, setDraft] = useState('')
   const {
     register,
     handleSubmit,
     formState: { errors },
-    reset,
+
   } = useForm<ContactFormData>({
     defaultValues: {
       primaryNeed: 'Build a software system',
-      budgetNote: '$10k – $25k',
+      budgetNote: 'Not sure yet',
     },
   })
 
-  const onSubmit: SubmitHandler<ContactFormData> = async () => {
-    setStatus('sending')
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 500))
-      setStatus('success')
-      reset()
-    } catch {
-      setStatus('error')
-    }
+  const onSubmit: SubmitHandler<ContactFormData> = data => {
+    setDraft([
+      'Hi ZYVONE,',
+      data.message.trim(),
+      'Project: ' + data.primaryNeed,
+      'Budget: ' + data.budgetNote,
+      data.company && 'Company: ' + data.company,
+      data.name + ' · ' + data.email,
+      data.phone,
+    ].filter(Boolean).join('\n\n'))
   }
 
   return (
-    <div className="pt-[140px] md:pt-[180px] pb-24 md:pb-36 px-6 md:px-12 lg:px-16 max-w-[var(--max-w-content)] mx-auto">
+    <div className="pt-28 md:pt-36 pb-24 md:pb-36 px-6 md:px-12 lg:px-16 max-w-[var(--max-w-content)] mx-auto">
       {/* Header */}
-      <section className="max-w-[var(--max-w-hero)] mb-16 md:mb-20 pb-10 border-b border-[var(--border)]">
+      <section className="max-w-[var(--max-w-hero)] mb-10 pb-10 border-b border-[var(--border)]">
         <span className="eyebrow-label block mb-4">START A PROJECT</span>
         <h1
           className="font-sans font-bold text-[var(--text-primary)] tracking-tight leading-[1.08] mb-6"
           style={{ fontSize: 'var(--fs-h1)' }}
         >
-          Let&apos;s build your{' '}
+          Tell us about your{' '}
           <span className="font-serif-accent">
-            system.
+            project.
           </span>
         </h1>
         <p className="font-sans text-[var(--text-secondary)] text-[17px] md:text-[19px] leading-[1.6]">
-          Tell us about your project. Zubair reviews every inquiry personally and responds within 24 hours.
+          Contact Zubair directly or prepare a project brief below. You’ll review it before sending it by email or WhatsApp.
         </p>
       </section>
 
       {/* Grid Layout: Channels on Left | Form on Right */}
-      <RevealWrapper>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column (5/12): Direct Channels — email first, then WhatsApp at equal weight, then call */}
           <div className="lg:col-span-5 space-y-5">
@@ -73,7 +74,7 @@ export default function ContactPage() {
             >
               <div className="flex items-center justify-between mb-2">
                 <span className="eyebrow-label text-[11px] text-[var(--accent)]">EMAIL — PRIMARY</span>
-                <span className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors duration-200">↗</span>
+                <span className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors duration-200">→</span>
               </div>
               <p className="font-sans font-semibold text-[18px] text-[var(--text-primary)] mb-1">
                 zubair@zyvone.site
@@ -93,13 +94,13 @@ export default function ContactPage() {
             >
               <div className="flex items-center justify-between mb-2">
                 <span className="eyebrow-label text-[11px] text-[var(--text-secondary)]">WHATSAPP / DIRECT MESSAGE</span>
-                <span className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors duration-200">↗</span>
+                <span className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors duration-200">→</span>
               </div>
               <p className="font-sans font-semibold text-[18px] text-[var(--text-primary)] mb-1">
                 +92 316 7697273
               </p>
               <p className="font-sans text-[13px] text-[var(--text-secondary)] leading-relaxed">
-                Quick questions, scope scoping, or Pakistan-based founders who prefer direct messaging.
+                Share a quick question or talk through your project in chat.
               </p>
             </a>
 
@@ -116,25 +117,24 @@ export default function ContactPage() {
                 href="/book-call"
                 className="font-sans text-[13px] font-semibold text-[var(--accent)] hover:underline inline-flex items-center gap-1.5 transition-colors duration-200"
               >
-                <span>Book a time slot</span>
+                <span>Request a call</span>
                 <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
 
           {/* Right Column (7/12): Intake Form */}
-          <div className="lg:col-span-7 card-surface p-8 md:p-10">
-            {status === 'success' ? (
-              <div className="text-center py-12">
-                <div className="w-14 h-14 rounded-full bg-[rgba(200,237,53,0.1)] border border-[var(--accent)] text-[var(--accent)] flex items-center justify-center mx-auto mb-4 font-mono font-bold text-[22px]">
-                  ✓
+          <div className="lg:col-span-7 rounded-2xl bg-white border border-[var(--border)] p-5 md:p-10">
+            <h2 className="text-3xl font-bold mb-6">Project brief</h2>
+            {draft ? (
+              <div className="space-y-5 scroll-mt-28" aria-live="polite" ref={node => { node?.scrollIntoView({ block: "start" }) }}>
+                <p>Review your brief, then choose an app and press Send there.</p>
+                <pre className="font-sans text-sm whitespace-pre-wrap break-words bg-[var(--bg)] p-4 rounded-xl">{draft}</pre>
+                <div className="flex flex-wrap gap-3">
+                  <a href={`mailto:zubair@zyvone.site?subject=Project%20brief&body=${encodeURIComponent(draft)}`} className="btn-primary">Open email <Arrow /></a>
+                  <a href={`https://wa.me/923167697273?text=${encodeURIComponent(draft)}`} className="btn-ghost" target="_blank" rel="noopener noreferrer">Open WhatsApp <Arrow /></a>
                 </div>
-                <h2 className="font-sans font-semibold text-[24px] text-[var(--text-primary)] mb-2">
-                  Inquiry Received
-                </h2>
-                <p className="font-sans text-[15px] text-[var(--text-secondary)] max-w-[420px] mx-auto">
-                  Thank you. Zubair will review your system requirements and respond within 24 hours.
-                </p>
+                <button type="button" className="underline cursor-pointer" onClick={() => setDraft('')}>Edit brief</button>
               </div>
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
@@ -143,7 +143,7 @@ export default function ContactPage() {
                     <label htmlFor="contact-name" className="eyebrow-label block mb-2 text-[11px]">
                       NAME *
                     </label>
-                    <input
+                    <input maxLength={100}
                       id="contact-name"
                       type="text"
                       placeholder="Your name"
@@ -154,7 +154,7 @@ export default function ContactPage() {
                       {...register('name', { required: 'Name is required' })}
                     />
                     {errors.name && (
-                      <span id="contact-name-error" role="alert" className="font-mono text-[11px] text-[#ff5e6c] mt-1.5 block">
+                      <span id="contact-name-error" role="alert" className="font-mono text-[11px] text-[#aa2439] mt-1.5 block">
                         {errors.name.message}
                       </span>
                     )}
@@ -164,7 +164,7 @@ export default function ContactPage() {
                     <label htmlFor="contact-email" className="eyebrow-label block mb-2 text-[11px]">
                       EMAIL *
                     </label>
-                    <input
+                    <input maxLength={100}
                       id="contact-email"
                       type="email"
                       placeholder="name@company.com"
@@ -181,7 +181,7 @@ export default function ContactPage() {
                       })}
                     />
                     {errors.email && (
-                      <span id="contact-email-error" role="alert" className="font-mono text-[11px] text-[#ff5e6c] mt-1.5 block">
+                      <span id="contact-email-error" role="alert" className="font-mono text-[11px] text-[#aa2439] mt-1.5 block">
                         {errors.email.message}
                       </span>
                     )}
@@ -193,7 +193,7 @@ export default function ContactPage() {
                     <label htmlFor="contact-phone" className="eyebrow-label block mb-2 text-[11px]">
                       PHONE (OPTIONAL)
                     </label>
-                    <input
+                    <input maxLength={100}
                       id="contact-phone"
                       type="tel"
                       placeholder="+1 (555) 000-0000"
@@ -207,7 +207,7 @@ export default function ContactPage() {
                     <label htmlFor="contact-company" className="eyebrow-label block mb-2 text-[11px]">
                       COMPANY / PROJECT
                     </label>
-                    <input
+                    <input maxLength={100}
                       id="contact-company"
                       type="text"
                       placeholder="Company or venture name"
@@ -260,7 +260,7 @@ export default function ContactPage() {
                   <label htmlFor="contact-message" className="eyebrow-label block mb-2 text-[11px]">
                     PROJECT SCOPE &amp; OBJECTIVES *
                   </label>
-                  <textarea
+                  <textarea maxLength={900}
                     id="contact-message"
                     rows={4}
                     placeholder="Describe what you're building, the current bottlenecks, and your ideal timeline..."
@@ -270,34 +270,17 @@ export default function ContactPage() {
                     {...register('message', { required: 'Please describe your project' })}
                   />
                   {errors.message && (
-                    <span id="contact-message-error" role="alert" className="font-mono text-[11px] text-[#ff5e6c] mt-1.5 block">
+                    <span id="contact-message-error" role="alert" className="font-mono text-[11px] text-[#aa2439] mt-1.5 block">
                       {errors.message.message}
                     </span>
                   )}
                 </div>
 
-                {/* Submit */}
-                <button
-                  type="submit"
-                  disabled={status === 'sending'}
-                  className="btn-primary w-full py-4"
-                  aria-disabled={status === 'sending'}
-                >
-                  <span>{status === 'sending' ? 'Sending...' : 'Send Inquiry'}</span>
-                  <span aria-hidden="true">→</span>
-                </button>
-
-                {/* Process note */}
-                <div className="pt-2 text-center font-sans text-[13px] text-[var(--text-secondary)] space-y-1">
-                  <p>We respond within 24 hours.</p>
-                  <p>We ask 3 short follow-up questions.</p>
-                  <p>If there&apos;s a fit, we send a proposal within a week.</p>
-                </div>
+                <button type="submit" className="btn-primary w-full">Review brief <Arrow /></button>
               </form>
             )}
           </div>
         </div>
-      </RevealWrapper>
     </div>
   )
 }

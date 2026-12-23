@@ -38,7 +38,7 @@ export default function BookCall() {
     },
     {
       q: 'Do I need to prepare anything?',
-      a: 'Just fill out the brief form before booking. That\'s all we need to prepare.',
+      a: 'Send a short summary of your project. That\'s all we need to prepare.',
     },
   ]
 
@@ -100,16 +100,16 @@ export default function BookCall() {
             Ready to book your audit?
           </h2>
           <p className="font-sans text-[16px] text-[var(--text-secondary)] mb-8">
-            Choose a time that works for you.
+            Send a short project summary, your time zone and two times that work for you. We’ll confirm by reply.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href="https://calendly.com"
+              href="mailto:zubair@zyvone.site?subject=15-minute%20call%20request"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 font-sans text-sm font-semibold px-7 py-3.5 rounded-full bg-[#C8ED35] text-[#0A0A0A] hover:bg-[#b8d92e] transition-colors"
             >
-              Book via Calendly →
+              Request by email →
             </a>
             <a
               href="https://wa.me/923167697273"
