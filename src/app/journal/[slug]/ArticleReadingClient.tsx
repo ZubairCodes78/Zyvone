@@ -1,19 +1,19 @@
-'use client'
-
 import React from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
+import { Print } from '@/components/Print'
 import { Article } from '@/lib/articles'
 
 export default function ArticleReadingClient({
   article,
   related,
+  edition,
 }: {
   article: Article
   related: Article[]
+  edition: number
 }) {
   return (
-    <div className="max-w-[var(--max-w-hero)] mx-auto">
+    <div className="reader">
       {/* Breadcrumb */}
       <div className="mb-8">
         <Link
@@ -27,7 +27,7 @@ export default function ArticleReadingClient({
 
       {/* Header: Category chip + title (h1) + subtitle + byline + date + reading time */}
       <header className="mb-12 pb-8 border-b border-[var(--border)]">
-        <div className="flex items-center gap-2 mb-4">
+        <div className="flex flex-wrap items-center gap-2 mb-4">
           <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)] px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]">
             {article.category}
           </span>
@@ -63,24 +63,18 @@ export default function ArticleReadingClient({
         </div>
       </header>
 
-      {/* Cover Image: 16/9 */}
-      <div className="relative w-full aspect-[16/9] rounded-[var(--radius-lg)] overflow-hidden bg-[var(--bg-elevated)] border border-[var(--border)] mb-14">
-        <Image
-          src={article.heroImage}
-          alt={article.title}
-          fill
-          priority
-          className="object-cover object-top"
-          sizes="(max-width: 840px) 100vw, 840px"
-        />
-      </div>
+      <div className="reading-print"><Print edition={edition} /></div>
+      <details className="contents">
+        <summary>In this article</summary>
+        {article.content.map((sec,i)=>sec.type==='heading' && <a key={i} href={'#part-'+i}>{sec.content as string}</a>)}
+      </details>
 
       {/* Body: Max-W-Text 720px */}
       <article className="max-w-[var(--max-w-text)] mx-auto space-y-8 mb-20">
         {article.content.map((sec, idx) => {
           if (sec.type === 'heading') {
             return (
-              <h2
+              <h2 id={'part-'+idx}
                 key={idx}
                 className="font-sans font-semibold text-[var(--text-primary)] tracking-[-0.015em] pt-8"
                 style={{ fontSize: 'var(--fs-h3)' }}

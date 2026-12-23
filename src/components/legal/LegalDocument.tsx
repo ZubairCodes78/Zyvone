@@ -1,3 +1,4 @@
+import { Arrow } from '@/components/ui/Arrow'
 import Link from 'next/link'
 import s from './LegalDocument.module.css'
 
@@ -50,6 +51,7 @@ export function LegalDocument({kind, sections}:Props) {
             <p>{text.endsWith(email)?<>{text.slice(0,-email.length)}<a href={'mailto:'+email}>{email}</a></>:text}</p>
           </section>)}
         <div className={s.end}>
+          <Link className="line-link" href="/security">Security <Arrow /></Link>
           <a href="#document">Back to top ↑</a>
           <Link className="ink-link" href={privacy?'/terms':'/privacy'}>{privacy?'Terms of Service':'Privacy Policy'} →</Link>
         </div>

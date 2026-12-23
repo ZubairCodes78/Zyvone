@@ -91,7 +91,10 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/privacy" className="font-sans text-[14px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
+                  <Link href="/security" className="font-sans text-[14px] hover:underline">Security</Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="font-sans text-[14px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
                     Privacy
                   </Link>
                 </li>

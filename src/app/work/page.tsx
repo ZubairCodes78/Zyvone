@@ -1,5 +1,6 @@
 'use client'
 
+import { Print } from '@/components/Print'
 import React from 'react'
 import { Portfolio } from '@/components/Portfolio'
 import { FinalCTA } from '@/components/home/FinalCTA'
@@ -53,9 +54,14 @@ export default function WorkPage() {
 
   return <>
     <div className="wrap inner work-index">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}} />
-      <div className="studio-label">Portfolio</div>
-      <h1>Selected <em>work.</em></h1>
+      <header className="print-head">
+        <div>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}} />
+          <div className="studio-label">Portfolio</div>
+          <h1>Selected <em>work.</em></h1>
+        </div>
+        <Print edition={1} />
+      </header>
       <nav className="filters" aria-label="Portfolio categories">
         {tabs.map(tab => (
           <button type="button" key={tab.key} aria-pressed={activeCategory===tab.key} onClick={()=>setActiveCategory(tab.key)}>

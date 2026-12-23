@@ -3,7 +3,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: '404 - Page not found | ZYVONE',
+  title: 'Page not found',
   description: 'Check the link or explore our services to find what you need.',
   robots: {
     index: false,
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className="pt-[140px] md:pt-[200px] pb-32 px-6 md:px-12 text-center max-w-[var(--max-w-hero)] mx-auto flex flex-col items-center">
-      <span className="eyebrow-mono mb-4 text-[12px] text-black">
+      <span className="missing-number">
         404
       </span>
 

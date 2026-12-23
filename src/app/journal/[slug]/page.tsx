@@ -82,7 +82,7 @@ export default async function ArticlePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
-      <ArticleReadingClient article={article} related={related} />
+      <ArticleReadingClient edition={articles.findIndex(item=>item.slug===article.slug)} article={article} related={related} />
     </div>
   )
 }

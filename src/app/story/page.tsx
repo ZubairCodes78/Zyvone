@@ -1,3 +1,4 @@
+import { Print } from '@/components/Print'
 import Link from 'next/link'
 import { FinalCTA } from '@/components/home/FinalCTA'
 import { Arrow } from '@/components/ui/Arrow'
@@ -12,11 +13,16 @@ const chapters = [
 ]
 export default function Story() {
   return <>
-    <div className="wrap inner">
-      <div className="studio-label">Our story</div>
-      <h1>From freelance fixes<br />to <em>full products.</em></h1>
-      {chapters.map(([year,title,text])=><section className="list-block" key={year}>
-        <h2>{year}</h2><div><h3>{title}</h3><p>{text}</p></div>
+    <div className="wrap inner history">
+      <header className="print-head">
+        <div>
+          <div className="studio-label">Our story</div>
+          <h1>From freelance fixes<br />to <em>full products.</em></h1>
+        </div>
+        <Print edition={1} />
+      </header>
+      {chapters.map(([year,title,text])=><section className="chapter" key={year}>
+        <h2><time>{year}</time></h2><div><h3>{title}</h3><p>{text}</p></div>
       </section>)}
       <Link href="/work" className="ink-link">Explore our work <Arrow /></Link>
     </div>

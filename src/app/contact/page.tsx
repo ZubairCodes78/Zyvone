@@ -1,5 +1,6 @@
 'use client'
 
+import { Print } from '@/components/Print'
 import { SocialIcon } from '@/components/ui/SocialIcon'
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
@@ -61,7 +62,7 @@ export default function ContactPage() {
   return (
     <div className="wrap inner contact">
       {/* Header */}
-      <section className="max-w-[var(--max-w-hero)] mb-10 pb-10 border-b border-[var(--border)]">
+      <section className="print-head mb-10 pb-10 border-b border-[var(--border)]"><div>
         <span className="eyebrow-label block mb-4">START A PROJECT</span>
         <h1
           className="font-sans font-bold text-[var(--text-primary)] tracking-tight leading-[1.08] mb-6"
@@ -74,7 +75,7 @@ export default function ContactPage() {
         </h1>
         <p className="font-sans text-[var(--text-secondary)] text-[17px] md:text-[19px] leading-[1.6]">
           Contact Zubair directly or prepare a project brief below. You’ll review it before sending it by email or WhatsApp.
-        </p>
+        </p></div><Print edition={3} />
       </section>
 
       {/* Grid Layout: Channels on Left | Form on Right */}

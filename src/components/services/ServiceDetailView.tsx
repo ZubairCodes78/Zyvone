@@ -11,7 +11,7 @@ export function ServiceDetailView({ service }: { service: ServiceItem }) {
   const project = projects.find(item => item.slug === feature)
   const schema = { '@context':'https://schema.org', '@type':'Service', name:service.title, description:intro, provider:{ '@id':'https://www.zyvone.site/#organization' } }
   return (
-    <article className="wrap inner">
+    <article className="wrap inner service-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}} />
       <Link href="/services" className="back">← All services</Link>
       <div className="detail-split">
@@ -24,7 +24,7 @@ export function ServiceDetailView({ service }: { service: ServiceItem }) {
           </div>
         </div>
         {project && <Link className="editorial-link" href={'/work/'+project.slug}>
-          <div className="study-art"><ProjectPreview src={project.heroImage} alt={project.name} sizes="(max-width:760px) 90vw, 600px"/></div>
+          <div className="study-art"><ProjectPreview priority src={project.heroImage} alt={project.name} sizes="(max-width:760px) 90vw, 600px"/></div>
           <strong>{project.name} case study <Arrow /></strong>
         </Link>}
       </div>
