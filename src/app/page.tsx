@@ -1,3 +1,4 @@
+import { ClientStories } from '@/components/home/ClientStories'
 import React from 'react'
 import { Hero } from '@/components/home/Hero'
 import { Capabilities } from '@/components/home/Capabilities'
@@ -29,6 +30,7 @@ export default function Home() {
       <Hero />
       <WorkShowcase />
       <Capabilities />
+      <ClientStories />
       <Process />
       <TeamTeaser />
       <FinalCTA />

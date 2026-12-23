@@ -815,3 +815,82 @@ html:has(#mobile-nav[open]) { overflow:hidden }
 @media(max-width:388px) {
  .channels .list-block .channel-list { grid-template-columns:1fr }
 }
+
+/* Founder-led studio */
+.founder-chip { display:inline-flex; gap:12px; align-items:center; text-align:left }
+.founder-chip>span { display:block; position:relative; width:52px; height:52px; overflow:hidden; border-radius:50%; box-shadow:0 0 0 3px white,0 3px 14px #16190624 }
+.founder-chip img,.founder-story figure img { object-fit:cover; object-position:97.6% center }
+.founder-chip img { object-position:100% 50%; scale:1.32; transform-origin:50% 18% }
+.founder-chip strong,.founder-chip small { display:block }
+.founder-chip strong { font:730 18px/1.2 var(--display); letter-spacing:-.03em }
+.founder-chip small { color:var(--text-secondary); margin-top:2px; font-size:14px }
+.founder-chip svg { transform:rotate(135deg); width:16px }
+.studio-home p { max-width:33em; width:92% }
+.brand-heading { display:flex; align-items:center; justify-content:space-between; padding:26px 0 10px }
+.brand-heading>span { display:flex; gap:10px; align-items:center }
+.brand-heading>span:before { content:''; width:10px; height:10px; border-radius:50%; background:currentColor }
+.brand-index { display:flex; align-items:center; position:relative; overflow-x:auto; gap:clamp(30px,3vw,58px); padding:12px 0 26px; scrollbar-color:#c3c6b9 transparent; scrollbar-width:thin; scroll-snap-type:x proximity; border-bottom:1px solid var(--border) }
+.brand-index button { scroll-snap-align:start; cursor:pointer; flex:none; color:#66685f; letter-spacing:-.05em; font:780 clamp(24px,2.35vw,38px)/1.1 var(--display); min-height:58px }
+.brand-index button:first-child,.brand-index button:last-child { font:italic 700 clamp(25px,2.4vw,40px)/1.2 var(--italic); letter-spacing:-.065em }
+.brand-index button:nth-child(3) { transform:skew(-9deg) }
+.brand-index button:nth-child(4),.brand-index button:last-child { max-width:9.4em; font-size:clamp(18px,1.6vw,28px); line-height:1.02 }
+.brand-index button:nth-child(4) { text-transform:uppercase }
+.brand-index button:hover,.brand-index button[aria-pressed=true] { color:var(--text-primary); box-shadow:inset 0 -4px var(--lime) }
+.brand-index button:focus-visible { outline-offset:-2px }
+.founder-story { display:grid; grid-template-columns:34% minmax(0,1fr); align-items:center; gap:8%; padding-block:clamp(60px,7vw,116px); border-top:1px solid var(--border); scroll-margin-top:78px }
+.founder-story figure { position:relative; aspect-ratio:.665; max-width:370px; width:100%; margin:auto; border-radius:24px; overflow:hidden; background:#ecf9a2; box-shadow:10px 10px var(--lime) }
+.founder-story figcaption { position:absolute; left:6%; bottom:5%; font:500 13px var(--font-mono); color:white }
+.founder-story h2,.client-bar h2 { font:740 clamp(46px,5.1vw,88px)/1.04 var(--display); letter-spacing:-.061em }
+.founder-story h2 { margin:22px 0 }
+.founder-story p,.client-detail p { max-width:53ch; font-size:clamp(17px,1.35vw,21px); line-height:1.55; color:var(--text-secondary); margin-top:12px }
+.founder-facts,.founder-story nav,.founder-story a,.client-name a,.slide-controls,.client-bar { display:flex; align-items:center; gap:12px }
+.founder-facts { justify-content:space-between; margin:26px 0; border-block:1px solid var(--border); padding:16px 0 }
+.founder-facts strong { font:740 clamp(30px,3.1vw,55px) var(--display); letter-spacing:-.06em }
+.founder-facts strong span { font:550 16px var(--body); letter-spacing:-.01em }
+.founder-story nav { flex-wrap:wrap }
+.founder-story a,.client-name a { min-height:46px; gap:9px; font-size:16px; font-weight:620 }
+.founder-story nav a { padding:10px 17px; border:1px solid #afb0a5; border-radius:99px }
+.founder-story nav a:hover,.slide-controls button:hover { background:var(--lime); border-color:var(--lime) }
+.client-stories { background:#eeeee4; padding-block:clamp(50px,6vw,98px) }
+.client-bar { justify-content:space-between; flex-wrap:wrap; margin-bottom:36px }
+.client-bar p { margin-top:12px; color:var(--text-secondary); font-size:15px }
+.slide-controls { gap:8px }
+.slide-controls button { display:grid; place-items:center; width:50px; height:50px; font-size:23px; border-radius:50%; border:1px solid #858777; cursor:pointer }
+.slide-window { overflow:hidden; border-radius:24px; background:var(--bg); touch-action:pan-y pinch-zoom }
+.slide-track { display:flex }
+.slide-track article { flex:0 0 100%; min-width:0; display:grid; grid-template-columns:39% 61% }
+.client-name,.client-detail { display:flex; flex-direction:column; justify-content:center; padding:clamp(32px,4.3vw,75px) }
+.client-name { background:var(--lime); align-items:flex-start; gap:22px }
+.client-name h3 { font:760 clamp(32px,3.55vw,58px)/1 var(--display); letter-spacing:-.06em; text-wrap:balance }
+.slide-track article:nth-child(even) .client-name { background:#171810; color:var(--lime) }
+.slide-track article:nth-child(2) h3 { font:italic 700 clamp(52px,6vw,94px) var(--italic) }
+.client-name a { border-bottom:1px solid currentColor }
+.client-detail h4 { font:730 clamp(36px,4vw,70px)/1.05 var(--display); letter-spacing:-.055em; text-wrap:balance }
+.client-detail em { font:italic 700 1em/1 var(--italic) }
+.slide-line { margin-top:28px; background:#d4d5c8; border-radius:5px; overflow:hidden }
+.slide-line span { display:block; height:4px; width:25%; background:var(--text-primary) }
+@media(prefers-reduced-motion:no-preference) {
+ .slide-track,.slide-line span { transition:translate .65s cubic-bezier(.23,.75,.18,1) }
+}
+@media(max-width:950px){
+ .founder-story { gap:6% }
+ .founder-story nav a { font-size:14px; padding:10px 12px }
+ .client-name,.client-detail { padding:26px }
+}
+@media(max-width:760px){
+ .founder-chip>span { width:44px; height:44px }
+ .studio-home p { width:100% }
+ .brand-index { padding:0 0 14px; gap:24px }
+ .brand-heading { padding-top:15px }
+ .founder-story { grid-template-columns:1fr; gap:40px }
+ .founder-story figure { width:78%; max-width:300px }
+ .founder-story nav { gap:8px }
+ .founder-story nav a { gap:6px }
+ .founder-facts strong span { display:block; font-size:14px }
+ .client-bar { gap:22px; margin-bottom:22px }
+ .slide-track article { grid-template-columns:100%; grid-template-rows:1fr 1fr }
+ .client-name { gap:12px }
+ .client-detail h4 { font-size:32px }
+ .client-detail p { font-size:16px }
+ .client-bar h2,.founder-story h2 { font-size:clamp(38px,10vw,58px) }
+}
