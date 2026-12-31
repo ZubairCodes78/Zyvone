@@ -18,6 +18,7 @@ export const offers: Record<string, [string, string, string, string]> = {
 }
 
 export const stories: Record<string, [string, string, string]> = {
+  'caption-studio': ['AI-powered creator tools', 'Short-form creators needed an easier way to transcribe, style and render captions without sending footage to a remote transcription service.', 'A browser-local caption studio generates editable English and Hinglish captions, offers 76 animated styles, and exports a vertical video without an added watermark.'],
   'wearomnia': ['Fashion commerce', 'Orders came through Instagram messages. Buyers needed sizing advice before they could commit.', 'Customers can browse collections, ask about sizing on WhatsApp and check out as guests with cash on delivery.'],
   'amin-raisat-hosiery': ['Wholesale & retail', 'A hosiery manufacturer needed to serve individual shoppers and trade buyers through the same site.', 'Retail customers can shop the collection while wholesale buyers have a separate path for bulk enquiries.'],
   'toolmatic': ['Online tools', 'People needed quick answers without creating a new account for each task.', 'A searchable collection of browser tools lets visitors pick a task, enter their data and use the result immediately.'],
@@ -35,6 +36,7 @@ export const stories: Record<string, [string, string, string]> = {
 }
 
 export const journeys: Record<string, [string,string,string]> = {
+  'caption-studio': ['Upload a video and select its language', 'Generate timed captions, correct the text and choose an animated style', 'Preview the result and export a vertical video or SRT'],
   wearomnia: ['Browse the collection', 'Check sizing on WhatsApp', 'Order as a guest and pay on delivery'],
   'amin-raisat-hosiery': ['Explore the catalogue', 'Choose retail or wholesale', 'Buy online or request bulk pricing'],
   toolmatic: ['Search for a tool', 'Enter the data', 'Use the result without signing up'],

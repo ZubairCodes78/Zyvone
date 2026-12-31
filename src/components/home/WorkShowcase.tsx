@@ -12,6 +12,11 @@ const cases = [
     detail: 'Orders used to arrive in DMs. Shoppers can now check sizing, choose a collection and place a cash-on-delivery order without creating an account.',
   },
   {
+    slug: 'caption-studio', name: 'Caption Studio', type: 'AI creator tools',
+    title: 'From speech to animated captions.',
+    detail: 'Creators can generate English or Hinglish subtitles, edit timing, choose a style and export a Reel or Short directly in the browser, with no added watermark.',
+  },
+  {
     slug: 'toolmatic', name: 'ToolMatic', type: 'Web platform',
     title: 'Useful tools without a sign-up wall.',
     detail: 'People looking for a quick answer shouldn’t have to create an account first. Toolmatic puts its search and writing tools one click away.',
@@ -50,7 +55,7 @@ export function WorkShowcase() {
     if (row && button) row.scrollTo({left:button.offsetLeft-(row.clientWidth-button.offsetWidth)/2,
       behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant':'smooth'})
   }
-  const href = '/?project=' + item.slug
+  const href = item.slug === 'caption-studio' ? '/work/caption-studio' : '/?project=' + item.slug
   return (
     <section className="wrap highlights" id="selected" aria-label="Featured projects">
       <div className="brand-heading">

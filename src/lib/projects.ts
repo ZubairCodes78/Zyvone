@@ -54,6 +54,58 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  // New first-party browser application — Caption Studio.
+  {
+    slug: 'caption-studio',
+    id: '15',
+    name: 'ZYVONE Caption Studio',
+    shortTitle: 'Caption Studio',
+    title: 'ZYVONE Caption Studio — Browser-Based AI Video Captions',
+    industry: 'Creator Tools / Video',
+    category: 'AI-powered web application',
+    portfolioCategory: 'applications',
+    tag: 'AI Caption Generator',
+    shortTagline: 'Animated English and Hinglish captions for Reels and Shorts.',
+    result: '76 caption styles',
+    resultLabel: 'Browser-local caption editor',
+    link: 'https://captions-zyvone.site/',
+    overview: 'A free browser-based caption studio for short-form creators, with AI speech recognition, Roman Hindi–Urdu conversion, editable timing, animated typography and vertical export.',
+    description: 'Generate, edit and animate captions in English or Hinglish, then export a captioned video or timed SRT file. Video processing runs on the user’s device in the current browser version.',
+    challenge: 'Creators need readable, animated captions without switching between transcription, subtitle editing and video export tools or paying for each transcription request.',
+    problem: 'Short-form creators need a single workflow for caption generation, styling, timing and video export.',
+    approach: 'Built a client-side caption workspace around a shared canvas renderer and a browser speech-recognition worker, with subtitle import and editable cues as an alternative.',
+    whatWasBuilt: 'A responsive 9:16 caption editor, animated style gallery, first-use caption-engine preparation, progress indicators, project files and static language guides.',
+    targetAudience: 'Instagram Reels and YouTube Shorts creators, teaching creators, and editors working with English, Hindi, Urdu or mixed-language speech.',
+    coreFeatures: [
+      { title: 'Browser-local AI captions', description: 'Generate editable timed captions from speech; first use downloads recognition resources.' },
+      { title: 'English and Hinglish', description: 'Recognize English, Hindi and Urdu and convert Hindi–Urdu captions to editable Roman text.' },
+      { title: '76 animated styles', description: 'Customize typography, highlights, animation, timing and draggable placement.' },
+      { title: '1080 × 1920 export', description: 'Download a captioned vertical video without an added branded watermark, or export SRT. MP4 availability depends on browser support.' },
+    ],
+    engineeringHighlights: [
+      'Browser-local speech recognition in a web worker',
+      'Canvas preview and video rendering share caption style logic',
+      'Word timing, SRT import/export, and editable project JSON',
+      'Static SEO pages with canonical URLs and structured data',
+    ],
+    execution: [
+      'Designed a responsive caption workspace and interactive style library',
+      'Integrated multilingual recognition and Roman Hindi–Urdu conversion',
+      'Built animation controls, draggable captions and export progress',
+      'Added no-login local file processing and dedicated user guides',
+    ],
+    outcome: 'A working caption workflow that lets creators generate, refine and render captioned videos on their own device. No traffic, conversion or performance claims are made before measurement.',
+    reflection: 'A creative tool should make the first useful result easy while leaving typography, timing and motion under the creator’s control.',
+    heroImage: '/images/caption-studio.png',
+    gallery: ['/images/caption-studio.png'],
+    year: '2026',
+    services: ['Product design', 'AI integration', 'Browser-local media engineering', 'Technical SEO'],
+    stack: ['JavaScript', 'Web Workers', 'WebAssembly', 'Canvas API', 'MediaRecorder', 'HTML/CSS'],
+    anatomy: 'commitment',
+    seoTitle: 'ZYVONE Caption Studio — AI Caption Generator Case Study | ZYVONE',
+    seoDescription: 'Explore the browser-local English and Hinglish caption generator, animated styles and short-form video export built by ZYVONE.',
+  },
+
   // ─────────────────────────────────────────────────────────────
   // 01 — WEBSITES (6 Projects)
   // ─────────────────────────────────────────────────────────────

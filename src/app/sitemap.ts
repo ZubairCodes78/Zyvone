@@ -101,7 +101,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const projectRoutes: MetadataRoute.Sitemap = projects.map((p) => ({
     url: `${baseUrl}/work/${p.slug}`,
-    lastModified: new Date('2026-12-23'),
+    lastModified: new Date(p.slug === 'caption-studio' ? '2026-12-31' : '2026-12-23'),
     changeFrequency: 'monthly',
     priority: 0.8,
   }))

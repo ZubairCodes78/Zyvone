@@ -18,8 +18,8 @@ export async function generateMetadata({
   const project = getProject(slug)
   if (!project) return { title: 'Project Not Found | ZYVONE' }
 
-  const pageTitle = `${project.name} case study`
-  const pageDescription = stories[project.slug][2]
+  const pageTitle = project.slug === 'caption-studio' ? 'AI Caption Generator — ZYVONE Caption Studio case study' : `${project.name} case study`
+  const pageDescription = project.slug === 'caption-studio' ? (project.seoDescription ?? stories[project.slug][2]) : stories[project.slug][2]
 
   return {
     title: pageTitle,
@@ -34,7 +34,7 @@ export async function generateMetadata({
         {
           url: `https://www.zyvone.site${project.heroImage}`,
           width: 1200,
-          height: 675,
+          height: project.slug === 'caption-studio' ? 630 : 675,
           alt: project.name,
         },
       ],
@@ -103,7 +103,7 @@ export default async function CaseStudyPage({
     publisher: {
       '@id': 'https://www.zyvone.site/#organization',
     },
-    ...(project.link ? { sameAs: project.link } : {}),
+    ...(project.link ? (project.slug === 'caption-studio' ? { about: { '@type': 'SoftwareApplication', '@id': 'https://captions-zyvone.site/#app', name: project.name, url: project.link } } : { sameAs: project.link }) : {}),
   }
 
   return (
